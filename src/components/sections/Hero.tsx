@@ -1,7 +1,7 @@
 import { motion, useTransform, type MotionStyle, type MotionValue } from "framer-motion";
 import { ArrowUpRight, Pause, Play } from "lucide-react";
 import { useCallback, useEffect, useRef, useState } from "react";
-import cutout from "@/assets/portrait-cutout.webp";
+import cutout from "@/assets/hero-figure.webp";
 import { useIntroDone } from "../fx/Preloader";
 import { scrollToId } from "../fx/SmoothScroll";
 import { Magnetic } from "../fx/Magnetic";
@@ -215,8 +215,8 @@ export function Hero() {
             <motion.img
               src={cutout}
               alt="Bakht Ali Niazi"
-              width={1200}
-              height={996}
+              width={1202}
+              height={776}
               fetchPriority="high"
               className="block w-full"
               initial={{ opacity: 0, y: "18%" }}

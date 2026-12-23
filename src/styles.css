@@ -119,22 +119,22 @@
     animation: none;
   }
 }
-/* Hero stage geometry. --ph: portrait height, --pw: its width (cut-out is 1.2:1).
+/* Hero stage geometry. --ph: figure height, --pw: its width (cut-out is 1.549:1).
    The yellow panel is a full-screen layer clipped to a card behind the portrait; on scroll
    --p goes 0 -> 1 and the clip opens until the panel fills the screen. */
 .hero-stage {
-  --ph: min(44svh, 83vw);
-  --pw: calc(var(--ph) * 1.2);
+  --ph: min(42svh, 78vw);
+  --pw: calc(var(--ph) * 1.549);
   --photo-left: calc((100vw - var(--pw)) / 2);
-  --pl: calc(var(--photo-left) + var(--pw) * 0.08);
+  --pl: var(--photo-left);
   --pr: calc(var(--photo-left) + var(--pw) * 0.08);
   --pt: calc(100svh - var(--ph) * 0.8);
 }
 @media (min-width: 1024px) {
   .hero-stage {
-    --ph: min(68svh, 720px);
+    --ph: min(52svh, 560px);
     --photo-left: calc(95vw - var(--pw));
-    --pl: calc(var(--photo-left) + var(--pw) * 0.1);
+    --pl: var(--photo-left);
     --pr: 3vw;
     --pt: calc(100svh - var(--ph) * 0.82);
   }
