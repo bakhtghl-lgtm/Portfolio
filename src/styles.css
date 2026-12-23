@@ -143,6 +143,30 @@
   left: var(--photo-left);
   width: var(--pw);
 }
+/* While the spoken intro runs the figure gets a small amount of life: a slow nod and sway,
+   pivoted low so the desk stays put and only the upper body moves. */
+.hero-talk {
+  animation: hero-talk 2.6s ease-in-out infinite;
+  transform-origin: 50% 88%;
+  will-change: transform;
+}
+@keyframes hero-talk {
+  0%,
+  100% {
+    transform: translateY(0) rotate(0deg);
+  }
+  25% {
+    transform: translateY(-0.5%) rotate(-0.4deg);
+  }
+  60% {
+    transform: translateY(-0.15%) rotate(0.35deg);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-talk {
+    animation: none;
+  }
+}
 /* the ink copy of the hero headline only matters when the panel's ink differs from the page
    text (dark mode, or a deep accent with cream ink); otherwise it's an identical second headline
    repainting under the clip every scroll frame, so it's not drawn at all */

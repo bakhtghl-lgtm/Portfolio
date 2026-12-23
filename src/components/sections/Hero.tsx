@@ -1,6 +1,6 @@
 import { motion, useTransform, type MotionStyle, type MotionValue } from "framer-motion";
-import { ArrowUpRight } from "lucide-react";
-import { useRef } from "react";
+import { ArrowUpRight, Pause, Play } from "lucide-react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import cutout from "@/assets/portrait-cutout.webp";
 import { useIntroDone } from "../fx/Preloader";
 import { scrollToId } from "../fx/SmoothScroll";
@@ -13,6 +13,48 @@ const EASE = [0.76, 0, 0.24, 1] as const;
 const SOFT = [0.22, 1, 0.36, 1] as const;
 
 const ramp = (v: number, a: number, b: number) => Math.min(1, Math.max(0, (v - a) / (b - a)));
+
+/** The spoken intro. `at` is milliseconds from the start of playback. */
+const IDLE_LINE = "I don't sell hours. I ship systems.";
+const SCRIPT = [
+  { at: 0, line: "Hi, I'm Bakht." },
+  { at: 1600, line: "Most businesses don't have a lead problem." },
+  { at: 5000, line: "They have a follow-up problem." },
+  { at: 7400, line: "I build the systems that fix it." },
+  { at: 10000, line: "Funnels, automations, AI agents." },
+  { at: 12600, line: "I don't sell hours. I ship systems." },
+] as const;
+const SCRIPT_MS = 15400;
+
+/** Play/pause for the spoken intro: head movement plus the line being said. */
+function useIntro() {
+  const [playing, setPlaying] = useState(false);
+  const [line, setLine] = useState<string>(IDLE_LINE);
+  const timers = useRef<number[]>([]);
+
+  const clear = useCallback(() => {
+    timers.current.forEach(clearTimeout);
+    timers.current = [];
+  }, []);
+
+  const stop = useCallback(() => {
+    clear();
+    setPlaying(false);
+    setLine(IDLE_LINE);
+  }, [clear]);
+
+  const start = useCallback(() => {
+    clear();
+    setPlaying(true);
+    SCRIPT.forEach((s) =>
+      timers.current.push(window.setTimeout(() => setLine(s.line), s.at)),
+    );
+    timers.current.push(window.setTimeout(stop, SCRIPT_MS));
+  }, [clear, stop]);
+
+  useEffect(() => clear, [clear]);
+  return { playing, line, toggle: () => (playing ? stop() : start()) };
+}
 
 /** Per-letter slide-up reveal inside a glyph-safe mask. */
 function Letters({ text, play, delay = 0 }: { text: string; play: boolean; delay?: number }) {
@@ -97,6 +139,7 @@ function HeadlineLines({
  */
 export function Hero() {
   const play = useIntroDone();
+  const intro = useIntro();
   // hydration-safe: false on the server and the first client render, like the server markup
   const reduce = useMedia("(prefers-reduced-motion: reduce)");
   const ref = useRef<HTMLElement>(null);
@@ -168,17 +211,19 @@ export function Hero() {
           className="hero-photo gpu absolute bottom-0 z-20 origin-bottom"
           style={{ scale: photoScale }}
         >
-          <motion.img
-            src={cutout}
-            alt="Bakht Ali Niazi"
-            width={1200}
-            height={996}
-            fetchPriority="high"
-            className="block w-full"
-            initial={{ opacity: 0, y: "18%" }}
-            animate={play ? { opacity: 1, y: "0%" } : undefined}
-            transition={{ duration: 1.3, ease: SOFT, delay: 0.45 }}
-          />
+          <div className={intro.playing ? "hero-talk" : undefined}>
+            <motion.img
+              src={cutout}
+              alt="Bakht Ali Niazi"
+              width={1200}
+              height={996}
+              fetchPriority="high"
+              className="block w-full"
+              initial={{ opacity: 0, y: "18%" }}
+              animate={play ? { opacity: 1, y: "0%" } : undefined}
+              transition={{ duration: 1.3, ease: SOFT, delay: 0.45 }}
+            />
+          </div>
         </motion.div>
 
         {/* services list + actions: under the headline on phones, bottom-left on desktop.
@@ -218,7 +263,29 @@ export function Hero() {
               <WhatsAppIcon className="size-4" />
               WhatsApp
             </a>
+            {/* The intro is opt-in and says so: the label carries the length, so nobody has to
+                press an unlabelled triangle to find out what it does. */}
+            <button
+              type="button"
+              onClick={intro.toggle}
+              aria-pressed={intro.playing}
+              className="inline-flex items-center gap-2 rounded-full border border-foreground/20 bg-background/80 px-4 py-3 text-xs font-bold uppercase tracking-[0.18em] text-foreground backdrop-blur transition hover:border-foreground/50 hover:bg-foreground hover:text-background focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--ring)]"
+            >
+              {intro.playing ? (
+                <Pause className="size-4" fill="currentColor" strokeWidth={0} />
+              ) : (
+                <Play className="size-4" fill="currentColor" strokeWidth={0} />
+              )}
+              {intro.playing ? "Pause intro" : "Play intro · 15s"}
+            </button>
           </div>
+          {/* Always rendered, so starting and stopping the intro never shifts the layout. */}
+          <p
+            aria-live="polite"
+            className="mt-4 max-w-[34ch] text-base font-semibold leading-[1.35] text-foreground/85 md:max-w-[38ch] md:text-lg dark:[text-shadow:0_1px_2px_oklch(0_0_0/0.7)]"
+          >
+            {intro.line}
+          </p>
         </Fade>
 
         {/* vertical motto, right edge (desktop). Pinned inside the panel's right and top edges: it's
