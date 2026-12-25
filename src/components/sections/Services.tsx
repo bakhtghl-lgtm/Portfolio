@@ -29,31 +29,31 @@ type Service = {
 const services: Service[] = [
   {
     icon: LayoutTemplate,
-    title: "Funnels & Websites",
-    short: "Funnels",
-    desc: "Conversion-first GoHighLevel funnels and sites: a sharp offer, fast pages, and booking and payments wired in from day one.",
+    title: "AI Voice, Chat & Qualification",
+    short: "AI Agents",
+    desc: "Missed-call answering, database reactivation, and qualification in seconds, booked straight onto calendars. Strict guardrails so existing clients are never spammed, with STOP and DND compliance built in.",
     stat: 350,
     suffix: "+",
     unit: "Funnels built",
-    tags: ["Landing pages", "Booking", "Payments", "Websites"],
+    tags: ["Voice AI", "Chat agents", "Reactivation", "Booking"],
     Visual: FunnelScene,
   },
   {
     icon: Workflow,
-    title: "Automation Workflows",
+    title: "Automation & Middleware",
     short: "Automations",
-    desc: "Speed-to-lead, nurture, reminders and win-backs that run without you, from two-step follow-ups to full lead-to-close systems.",
+    desc: "Self-hosted n8n, Make, Zapier, Cloudflare Workers, webhooks and REST APIs connecting lead sources, payments, calendars and daily reports.",
     stat: 800,
     suffix: "+",
     unit: "Built from scratch",
-    tags: ["Speed-to-lead", "Nurture", "Reminders", "Win-backs"],
+    tags: ["n8n", "Make", "Zapier", "Webhooks"],
     Visual: FlowScene,
   },
   {
     icon: Database,
-    title: "CRM & Pipeline Setup",
+    title: "CRM & Revenue Infrastructure",
     short: "CRM",
-    desc: "Pipelines, tags, custom fields, routing and reporting, set up so your team always knows who to call next and why.",
+    desc: "Pipelines, MQL/SQL scoring, dashboards and clean migrations across GoHighLevel, HubSpot and Zoho, without losing historical data.",
     stat: 200,
     suffix: "+",
     unit: "Systems set up",
@@ -62,13 +62,13 @@ const services: Service[] = [
   },
   {
     icon: Layers,
-    title: "GHL SaaS Builds",
-    short: "SaaS",
-    desc: "White-label GHL SaaS builds with snapshots, onboarding and automations, for real estate, insurance, home services, education and travel.",
+    title: "Web, Deliverability & Rescue",
+    short: "Rescue",
+    desc: "Landing pages and funnels that look the part, A2P 10DLC registration, DNS and Cloudflare fixes, payment sync debugging, and weekly health audits before clients notice failures.",
     stat: 5,
     suffix: "",
     unit: "Industries served",
-    tags: ["Snapshots", "Onboarding", "White-label", "Sub-accounts"],
+    tags: ["Funnels", "A2P 10DLC", "DNS fixes", "Health audits"],
     Visual: SaasScene,
   },
 ];
@@ -121,8 +121,8 @@ function PinnedServices() {
               What I <span className="hl">Build</span>
             </h2>
             <p className="mt-4 max-w-xs text-sm text-muted-foreground">
-              Four ways I turn GoHighLevel into revenue. Every one is a system I&apos;ve shipped for
-              paying clients, not a template.
+              Four ways I remove manual ops work. Every one is a system I&apos;ve shipped for paying
+              clients, not a template.
             </p>
 
             <ol className="mt-auto space-y-1">
@@ -344,7 +344,7 @@ function StackedServices() {
         <span className="hl">Build</span>
       </h2>
       <p className="mt-6 max-w-sm text-muted-foreground">
-        Four ways I turn GoHighLevel into revenue. Every one is a system I&apos;ve shipped for
+        Four ways I remove manual ops work. Every one is a system I&apos;ve shipped for
         paying clients, not a template.
       </p>
       <div className="mt-12 grid gap-5 md:grid-cols-2">

@@ -24,7 +24,7 @@ export function LinkedInIcon({ className = "size-4" }: { className?: string }) {
 
 /** Opens a WhatsApp chat directly (app on phones, web/desktop app elsewhere). */
 export const whatsappHref = `https://wa.me/923251203232?text=${encodeURIComponent(
-  "Hi Bakht, I'd like to talk about a GoHighLevel project.",
+  "Hi Bakht, I'd like to talk about an AI systems project.",
 )}`;
 
 export function WhatsAppIcon({ className = "size-4" }: { className?: string }) {

@@ -100,7 +100,7 @@ export function Nav() {
               <span
                 className={`block transition-transform duration-500 group-hover:-translate-y-full ${open ? "" : "text-highlight"}`}
               >
-                Senior GHL Expert
+                AI Systems Builder
               </span>
             </span>
           </button>

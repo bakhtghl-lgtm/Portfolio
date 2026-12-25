@@ -13,19 +13,19 @@ const timeline: { period: string; items: TimelineItem[] }[] = [
     period: "2025 — Present",
     items: [
       {
-        title: "Senior GoHighLevel Expert",
+        title: "AI Systems and Automation Builder",
         org: "VA Hub Pro · Remote",
         points: [
-          "Lead GoHighLevel builds for the agency's clients: funnels, automations, CRM setup and SaaS snapshots.",
+          "Lead AI and automation builds for the agency's clients: agents, funnels, CRM systems and SaaS snapshots.",
           "Turn client briefs into working systems and own them from first call to go-live.",
         ],
       },
       {
-        title: "Freelance GoHighLevel Consultant",
+        title: "Freelance AI Automation Consultant",
         org: "Direct clients · Since 2023",
         points: [
           "A long roster of freelance clients across real estate, insurance, home services, education and travel.",
-          "End-to-end GHL SaaS systems: snapshots, onboarding flows, automations and reporting.",
+          "End-to-end AI and CRM systems: agents, snapshots, onboarding flows, automations and reporting.",
         ],
       },
     ],
@@ -34,10 +34,10 @@ const timeline: { period: string; items: TimelineItem[] }[] = [
     period: "2023 — 2025",
     items: [
       {
-        title: "Senior GoHighLevel Expert",
-        org: "Markelop (Mexico) & Convertio · White-label agencies",
+        title: "AI Systems and Automation Builder",
+        org: "Two white-label agencies",
         points: [
-          "The go-to GHL builder behind two white-label agencies, delivering under their brands.",
+          "The go-to systems builder behind two white-label agencies, delivering under their brands.",
           "Shipped funnels, pipelines and automation systems for their clients, from quick fixes to full builds.",
         ],
       },
@@ -97,7 +97,7 @@ export function Resume() {
             <MaskText lines={["Education", "&", <span className="hl">Experience</span>]} />
           </h2>
           <p className="mt-6 max-w-sm text-muted-foreground">
-            Design, then e-commerce, then GoHighLevel. Eight years of learning what actually makes a
+            Design, then e-commerce, then AI systems. Eight years of learning what actually makes a
             business grow.
           </p>
         </div>

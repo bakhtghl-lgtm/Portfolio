@@ -430,7 +430,7 @@ body {
     margin-block: -0.12em;
   }
   /* Display sizes: each fits its longest word (measured in Anton em-widths) inside the gutters. */
-  /* Poster headline: GOHIGHLEVEL (4.66em) spans the full width, capped so both lines fit the
+  /* Poster headline: AI SYSTEMS spans the full width, capped so both lines fit the
      viewport height with room for the list and buttons below */
   .fs-hero {
     font-size: max(2.5rem, min(calc((100vw - 2rem) / 4.75), calc((100svh - 20rem) / 1.95)));

@@ -4,15 +4,17 @@ import { Eyebrow, MaskText } from "../fx/Reveal";
 import { useInertialScroll } from "../fx/useInertialScroll";
 
 const skills = [
-  { name: "GoHighLevel", value: 98 },
-  { name: "Automations", value: 97 },
-  { name: "Funnels", value: 96 },
-  { name: "Zapier", value: 95 },
-  { name: "Make", value: 94 },
-  { name: "HubSpot", value: 93 },
-  { name: "Zoho CRM", value: 92 },
-  { name: "Closebot", value: 91 },
-  { name: "Claude Code", value: 90 },
+  { name: "Vapi", value: 98 },
+  { name: "ElevenLabs", value: 97 },
+  { name: "CloseBot", value: 96 },
+  { name: "GoHighLevel", value: 95 },
+  { name: "HubSpot", value: 94 },
+  { name: "Zoho CRM", value: 93 },
+  { name: "n8n", value: 92 },
+  { name: "Make", value: 91 },
+  { name: "Zapier", value: 90 },
+  { name: "Claude Code", value: 89 },
+  { name: "Cloudflare", value: 88 },
 ];
 
 function Percent({ to, play }: { to: number; play: boolean }) {
@@ -95,8 +97,8 @@ export function Skills() {
           <MaskText lines={["My", <span className="hl">Toolkit</span>]} />
         </h2>
         <p className="mb-14 max-w-xl text-lg text-muted-foreground">
-          GoHighLevel at the core, wired into the tools your team already uses. One stack, no duct
-          tape.
+          AI agents at the front, automation in the middle, clean data underneath. One system, no
+          duct tape.
         </p>
         <div className="border-b border-border">
           {skills.map((s, i) => (

@@ -31,23 +31,23 @@ export const Route = createRootRoute({
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1, viewport-fit=cover" },
       { name: "theme-color", content: "#faf9f4" },
-      { title: "Bakht Ali Niazi · Senior GoHighLevel Expert" },
+      { title: "Bakht Ali Niazi · AI Systems and Automation Builder" },
       {
         name: "description",
         content:
-          "Bakht Ali Niazi, senior GoHighLevel expert. 350+ funnels, 200+ CRM systems and 800+ automations built for real estate, insurance, home services, education and travel businesses.",
+          "Bakht Ali Niazi builds AI-powered systems that answer missed calls, qualify leads in seconds and remove manual follow-up. 350+ funnels, 200+ CRM systems and 800+ automations shipped.",
       },
       { name: "author", content: "Bakht" },
-      { property: "og:title", content: "Bakht Ali Niazi · Senior GoHighLevel Expert" },
+      { property: "og:title", content: "Bakht Ali Niazi · AI Systems and Automation Builder" },
       {
         property: "og:description",
         content:
-          "Bakht Ali Niazi, senior GoHighLevel expert. 350+ funnels, 200+ CRM systems and 800+ automations built for real estate, insurance, home services, education and travel businesses.",
+          "Bakht Ali Niazi builds AI-powered systems that answer missed calls, qualify leads in seconds and remove manual follow-up. 350+ funnels, 200+ CRM systems and 800+ automations shipped.",
       },
       { property: "og:type", content: "website" },
       { property: "og:url", content: "https://bakhtaliniazi.com/" },
       { name: "twitter:card", content: "summary" },
-      { name: "twitter:title", content: "Bakht Ali Niazi · Senior GoHighLevel Expert" },
+      { name: "twitter:title", content: "Bakht Ali Niazi · AI Systems and Automation Builder" },
     ],
     links: [
       { rel: "icon", type: "image/svg+xml", href: "/favicon.svg" },

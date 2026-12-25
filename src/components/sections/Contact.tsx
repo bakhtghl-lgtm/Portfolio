@@ -153,7 +153,7 @@ export function Contact() {
         <div className="space-y-4">
           <p className="max-w-xl text-lg text-muted-foreground">
             Tell me where leads slip through the cracks. I&apos;ll map the system that catches them,
-            whether you need one funnel or a full GHL build.
+            whether you need one AI agent or a full revenue system.
           </p>
           <a
             href={hireMeHref}
