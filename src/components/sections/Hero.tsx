@@ -314,7 +314,7 @@ export function Hero() {
             play={play}
             delay={1.3}
             floatDelay="1.2s"
-            className="right-3 top-[42%] rotate-3"
+            className="right-3 top-[56%] rotate-3 lg:top-[42%]"
             tone="bg-foreground text-background"
           >
             800+ Automations
