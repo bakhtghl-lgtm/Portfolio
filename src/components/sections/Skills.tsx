@@ -18,6 +18,7 @@ const skills = [
 ];
 
 const alsoInStack = [
+  { label: "AI assistants", tools: ["Claude", "Codex"] },
   { label: "Integrations & payments", tools: ["Twilio", "Stripe", "Apollo", "Instantly"] },
   { label: "Workspace", tools: ["Google Sheets", "Google Calendar"] },
   { label: "Plumbing", tools: ["Webhooks", "REST APIs"] },
