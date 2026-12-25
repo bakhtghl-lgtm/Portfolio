@@ -39,13 +39,13 @@ type Spot = {
 };
 
 const SPOTS: Record<string, Spot> = {
-  about:     { text: "That's me. Systems over tools.", pose: poseAbout, side: "right", x: 0.965, y: 0.52 },
-  services:  { text: "Pick a bottleneck, I build the fix.", pose: poseServices, side: "left", x: 0.035, y: 0.42 },
-  skills:    { text: "My toolkit. GoHighLevel is just one tool.", pose: poseSkills, side: "right", x: 0.9655, y: 0.46 },
-  resume:    { text: "Agencies and direct clients, since 2023.", pose: poseResume, side: "left", x: 0.035, y: 0.5 },
-  portfolio: { text: "Real builds, client names hidden.", pose: posePortfolio, side: "right", x: 0.965, y: 0.4 },
-  testimonial:{ text: "Don't take my word for it.", pose: poseTestimonial, side: "left", x: 0.035, y: 0.48 },
-  contact:   { text: "Tell me what's breaking. Let's fix it.", pose: poseContact, side: "right", x: 0.965, y: 0.34 },
+  about:     { text: "That's me. Systems over tools.", pose: poseAbout, side: "right", x: 0.925, y: 0.52 },
+  services:  { text: "Pick a bottleneck, I build the fix.", pose: poseServices, side: "left", x: 0.075, y: 0.42 },
+  skills:    { text: "My toolkit. GoHighLevel is just one tool.", pose: poseSkills, side: "right", x: 0.925, y: 0.46 },
+  resume:    { text: "Agencies and direct clients, since 2023.", pose: poseResume, side: "left", x: 0.075, y: 0.5 },
+  portfolio: { text: "Real builds, client names hidden.", pose: posePortfolio, side: "right", x: 0.925, y: 0.4 },
+  testimonial:{ text: "Don't take my word for it.", pose: poseTestimonial, side: "left", x: 0.075, y: 0.48 },
+  contact:   { text: "Tell me what's breaking. Let's fix it.", pose: poseContact, side: "right", x: 0.925, y: 0.34 },
 };
 const ORDER = Object.keys(SPOTS);
 
@@ -71,7 +71,7 @@ export function Mascot() {
       const vw = window.innerWidth;
       const vh = window.innerHeight;
       const mobile = vw < 640;
-      const size = mobile ? 58 : 86;
+      const size = mobile ? 84 : 136;
       if (window.scrollY < vh * 0.55) { setActive(null); return; }
       const mid = window.scrollY + vh / 2;
       let current: string | null = null;
@@ -130,7 +130,7 @@ export function Mascot() {
       animate={{ opacity: spot ? 1 : 0, scale: spot ? 1 : 0.7 }}
       transition={{ type: "spring", stiffness: 160, damping: 20 }}
     >
-      <div className="relative w-[58px] sm:w-[86px]">
+      <div className="relative w-[84px] sm:w-[136px]">
         {/* soft glow */}
         <motion.div
           className="absolute inset-x-0 bottom-0 top-8 rounded-full bg-secondary/35 blur-2xl"
@@ -161,7 +161,7 @@ export function Mascot() {
             animate={reduced || !spot ? undefined : { y: [0, -9, 0], rotate: [0, -2, 0, 2, 0] }}
             transition={{ duration: 3.6, repeat: Infinity, ease: "easeInOut" }}
           >
-            <div className="relative aspect-[650/698] w-full overflow-hidden">
+            <div className="relative aspect-[3/4] w-full overflow-hidden">
               <AnimatePresence mode="popLayout" initial={false}>
                 {spot && (
                   <motion.div
@@ -172,15 +172,14 @@ export function Mascot() {
                     transition={{ type: "spring", stiffness: 260, damping: 20 }}
                     className="absolute inset-0"
                   >
-                    {/* exact hero figure, CSS-cropped to the character (x405-1055 of 1202px original) */}
+                    {/* new full-body figure, same face as hero, transparent cutout */}
                     <img
                       src={spot.pose}
                       alt=""
                       draggable={false}
                       loading="lazy"
                       decoding="async"
-                      className="absolute left-0 top-0 h-auto max-w-none select-none drop-shadow-[0_10px_14px_rgba(16,16,20,0.3)]"
-                      style={{ width: "184.9%", transform: "translateX(-33.7%)" }}
+                      className="absolute inset-0 h-full w-full select-none object-contain object-bottom drop-shadow-[0_10px_14px_rgba(16,16,20,0.3)]"
                     />
                   </motion.div>
                 )}
