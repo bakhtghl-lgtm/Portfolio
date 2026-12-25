@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight, Bot, Database, Sparkles, Workflow } from "lucide-react";
 import cutout from "@/assets/hero-figure.webp";
 import { useIntroDone } from "../fx/Preloader";
 import { scrollToId } from "../fx/SmoothScroll";
@@ -9,11 +9,23 @@ import { WhatsAppIcon, whatsappHref } from "../social";
 const EASE = [0.76, 0, 0.24, 1] as const;
 const SOFT = [0.22, 1, 0.36, 1] as const;
 
-const SERVICES = ["AI Voice & Chat Agents", "Automation Systems", "CRM Infrastructure"];
-const STATS: Array<[string, string]> = [
-  ["350+", "Funnels launched"],
-  ["200+", "CRM systems set up"],
-  ["800+", "Automations built"],
+const SERVICES = [
+  { label: "AI Voice & Chat Agents", icon: Bot, tilt: "-rotate-1" },
+  { label: "Automation Systems", icon: Workflow, tilt: "rotate-1" },
+  { label: "CRM Infrastructure", icon: Database, tilt: "-rotate-1" },
+];
+const STATS: Array<[string, string, string]> = [
+  ["350+", "Funnels launched", "-rotate-1 bg-secondary text-secondary-foreground"],
+  ["200+", "CRM systems set up", "rotate-1 bg-foreground text-background"],
+  ["800+", "Automations built", "-rotate-1 bg-background text-foreground"],
+];
+const TICKER = [
+  "AI Voice Agents",
+  "Automation Systems",
+  "CRM Infrastructure",
+  "Missed Calls Answered",
+  "Leads Qualified in Seconds",
+  "Database Reactivation",
 ];
 
 /** Per-letter slide-up reveal inside a glyph-safe mask. Spaces keep their width. */
@@ -58,80 +70,153 @@ function Fade({
   );
 }
 
+/** Sticker badge that floats over the panel edge (never over the headline). */
+function Sticker({
+  play,
+  delay,
+  className = "",
+  tone = "bg-background text-foreground",
+  floatDelay = "0s",
+  children,
+}: {
+  play: boolean;
+  delay: number;
+  className?: string;
+  tone?: string;
+  floatDelay?: string;
+  children: React.ReactNode;
+}) {
+  return (
+    <motion.div
+      className={`absolute z-20 ${className}`}
+      initial={{ opacity: 0, scale: 0.6 }}
+      animate={play ? { opacity: 1, scale: 1 } : undefined}
+      transition={{ type: "spring", stiffness: 220, damping: 16, delay }}
+    >
+      <div
+        className={`animate-float whitespace-nowrap rounded-full border-2 border-foreground px-3.5 py-2 ${tone}  text-[10px] font-black uppercase tracking-[0.14em] shadow-[4px_4px_0_0_var(--foreground)] md:px-4 md:text-[11px]`}
+        style={{ animationDelay: floatDelay }}
+      >
+        {children}
+      </div>
+    </motion.div>
+  );
+}
+
 /**
- * Split hero: copy on the left, illustration in its own yellow panel on the right.
- * The type is never covered by the figure, so the headline reads at a glance;
- * on phones the panel stacks under the copy at a contained size.
+ * Premium poster hero: readable type on the left, the illustration breaking out of
+ * its yellow panel on the right (head and shoulders above the frame, stickers on
+ * the edges), and a black ticker band along the bottom. Nothing ever sits over
+ * the headline letters, so it reads at a glance on desktop and phone alike.
  */
 export function Hero() {
   const play = useIntroDone();
 
   return (
     <section id="intro" className="relative overflow-hidden">
-      {/* soft accent wash so the stage never reads as bare cream */}
+      {/* layered stage: accent glows, dot grid, big rings */}
       <div
         aria-hidden
         className="pointer-events-none absolute inset-0"
         style={{
           background:
-            "radial-gradient(720px 460px at 88% 8%, oklch(var(--a-l) var(--a-c) var(--a-h) / 0.16), transparent 62%), radial-gradient(560px 420px at -6% 92%, oklch(var(--a-l) var(--a-c) var(--a-h) / 0.1), transparent 60%)",
+            "radial-gradient(760px 480px at 92% 0%, oklch(var(--a-l) var(--a-c) var(--a-h) / 0.28), transparent 62%), radial-gradient(620px 460px at -8% 88%, oklch(var(--a-l) var(--a-c) var(--a-h) / 0.18), transparent 60%), radial-gradient(420px 320px at 42% 110%, oklch(var(--a-l) var(--a-c) var(--a-h) / 0.12), transparent 65%)",
         }}
       />
-      <div className="relative mx-auto grid w-full max-w-[1440px] items-center gap-8 px-4 pb-12 pt-[calc(var(--header-h)+env(safe-area-inset-top,0px)+1.25rem)] md:px-6 lg:min-h-[100svh] lg:grid-cols-[1.05fr_0.95fr] lg:gap-12 lg:pb-16 lg:pt-[calc(var(--header-h)+env(safe-area-inset-top,0px)+2rem)]">
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-0 opacity-[0.35] [mask-image:radial-gradient(70%_60%_at_30%_40%,black,transparent)]"
+        style={{
+          backgroundImage:
+            "radial-gradient(oklch(var(--a-l) var(--a-c) var(--a-h) / 0.55) 1.6px, transparent 1.7px)",
+          backgroundSize: "26px 26px",
+        }}
+      />
+      <div
+        aria-hidden
+        className="pointer-events-none absolute -right-40 -top-40 size-[520px] rounded-full border-[3px] border-dashed border-foreground/15 animate-spin-slow"
+      />
+      <div
+        aria-hidden
+        className="pointer-events-none absolute -left-52 top-[46%] size-[420px] rounded-full border-2 border-foreground/10"
+      />
+
+      <div className="relative mx-auto grid w-full max-w-[1440px] items-center gap-10 px-4 pb-14 pt-[calc(var(--header-h)+env(safe-area-inset-top,0px)+1.5rem)] md:px-6 lg:min-h-[100svh] lg:grid-cols-[1.02fr_0.98fr] lg:gap-8 lg:pb-20 lg:pt-[calc(var(--header-h)+env(safe-area-inset-top,0px)+2rem)]">
         {/* copy column */}
-        <div className="min-w-0">
+        <div className="relative z-10 min-w-0">
           <Fade play={play} delay={0.05}>
-            <p className="flex items-center gap-3 text-[11px] font-bold uppercase tracking-[0.32em] text-foreground/70">
-              <span aria-hidden className="inline-block size-2 bg-secondary ring-1 ring-foreground/20" />
+            <p className="inline-flex -rotate-1 items-center gap-2.5 rounded-full border-2 border-foreground bg-foreground px-4 py-2 text-[11px] font-black uppercase tracking-[0.28em] text-background shadow-[4px_4px_0_0_var(--secondary)]">
+              <Sparkles className="size-3.5 text-secondary" aria-hidden />
               Bakht Ali Niazi
             </p>
           </Fade>
 
-          <h1 className="mt-4 font-mega fs-hero leading-[0.98] text-foreground">
+          <h1 className="relative mt-6 font-mega fs-hero leading-[0.98] text-foreground">
             <span className="sr-only">Bakht Ali Niazi, AI automation expert</span>
             <span aria-hidden className="block whitespace-nowrap">
               <Letters text="AI AUTOMATION" play={play} delay={0.1} />
             </span>
-            <span aria-hidden className="block whitespace-nowrap">
-              <Letters text="EXPERT" play={play} delay={0.45} />
-              {/* the full stop is a yellow square, the one spot of colour in the type */}
+            <span aria-hidden className="mt-1 block whitespace-nowrap">
+              <span className="hl">
+                <Letters text="EXPERT" play={play} delay={0.45} />
+              </span>
               <motion.span
-                className="ml-[0.06em] inline-block size-[0.17em] bg-secondary align-baseline ring-1 ring-foreground/15"
-                initial={{ scale: 0 }}
-                animate={play ? { scale: 1 } : undefined}
+                className="ml-[0.12em] inline-block size-[0.17em] bg-foreground align-baseline"
+                initial={{ scale: 0, rotate: -90 }}
+                animate={play ? { scale: 1, rotate: 0 } : undefined}
                 transition={{ type: "spring", stiffness: 260, damping: 14, delay: 1 }}
               />
             </span>
+            {/* hand-drawn underline stroke under the first line */}
+            <motion.svg
+              aria-hidden
+              viewBox="0 0 320 14"
+              className="absolute -bottom-3 left-0 w-[62%] text-secondary"
+              initial={{ opacity: 0 }}
+              animate={play ? { opacity: 1 } : undefined}
+              transition={{ delay: 1.05, duration: 0.4 }}
+            >
+              <motion.path
+                d="M4 10 C 70 3, 150 12, 220 7 S 300 5, 316 8"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="6"
+                strokeLinecap="round"
+                initial={{ pathLength: 0 }}
+                animate={play ? { pathLength: 1 } : undefined}
+                transition={{ delay: 1.05, duration: 0.7, ease: SOFT }}
+              />
+            </motion.svg>
           </h1>
 
-          <Fade play={play} delay={0.85}>
-            <p className="mt-5 max-w-[46ch] text-base font-semibold leading-[1.45] text-foreground/85 md:text-lg">
+          <Fade play={play} delay={0.9}>
+            <p className="mt-7 max-w-[46ch] text-base font-semibold leading-[1.5] text-foreground/85 md:text-lg">
               I design and ship AI-powered systems that answer missed calls, qualify leads in
               seconds, and keep revenue operations running without manual chasing.
             </p>
           </Fade>
 
-          <Fade play={play} delay={1}>
-            <ul className="mt-6 flex flex-wrap gap-2">
-              {SERVICES.map((s) => (
+          <Fade play={play} delay={1.02}>
+            <ul className="mt-6 flex flex-wrap gap-2.5">
+              {SERVICES.map(({ label, icon: Icon, tilt }) => (
                 <li
-                  key={s}
-                  className="rounded-full border border-foreground/20 bg-background/70 px-3.5 py-2 text-[11px] font-bold uppercase tracking-[0.14em] text-foreground backdrop-blur"
+                  key={label}
+                  className={`${tilt} inline-flex items-center gap-2 rounded-full border-2 border-foreground bg-background px-3.5 py-2 text-[11px] font-black uppercase tracking-[0.12em] text-foreground shadow-[3px_3px_0_0_var(--foreground)] transition-transform duration-300 hover:rotate-0 hover:-translate-y-0.5`}
                 >
-                  <span className="mr-1.5 font-sans font-bold text-foreground/50">/</span>
-                  {s}
+                  <Icon className="size-3.5" aria-hidden />
+                  {label}
                 </li>
               ))}
             </ul>
           </Fade>
 
-          <Fade play={play} delay={1.12}>
-            <div className="mt-7 flex flex-wrap items-center gap-2.5">
+          <Fade play={play} delay={1.14}>
+            <div className="mt-8 flex flex-wrap items-center gap-3">
               <Magnetic strength={0.25}>
                 <button
                   type="button"
                   onClick={() => scrollToId("contact")}
-                  className="group inline-flex items-center gap-2 rounded-full bg-foreground px-6 py-3.5 text-xs font-bold uppercase tracking-[0.18em] text-background transition hover:bg-secondary hover:text-secondary-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--ring)]"
+                  className="group inline-flex items-center gap-2 rounded-full border-2 border-foreground bg-secondary px-6 py-3.5 text-xs font-black uppercase tracking-[0.18em] text-secondary-foreground shadow-[5px_5px_0_0_var(--foreground)] transition hover:-translate-y-0.5 hover:shadow-[7px_7px_0_0_var(--foreground)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--ring)]"
                 >
                   Share your bottleneck
                   <ArrowUpRight className="size-4 transition-transform duration-300 group-hover:rotate-45" />
@@ -142,7 +227,7 @@ export function Hero() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Chat on WhatsApp"
-                className="inline-flex items-center gap-2 rounded-full border border-foreground/20 bg-background/80 px-5 py-3.5 text-xs font-bold uppercase tracking-[0.18em] text-foreground backdrop-blur transition hover:border-[#25D366] hover:bg-[#25D366] hover:text-[#0b2915]"
+                className="inline-flex items-center gap-2 rounded-full border-2 border-foreground bg-background px-5 py-3.5 text-xs font-black uppercase tracking-[0.18em] text-foreground shadow-[5px_5px_0_0_var(--foreground)] transition hover:-translate-y-0.5 hover:bg-[#25D366] hover:text-[#0b2915] hover:shadow-[7px_7px_0_0_var(--foreground)]"
               >
                 <WhatsAppIcon className="size-4" />
                 WhatsApp
@@ -150,14 +235,15 @@ export function Hero() {
             </div>
           </Fade>
 
-          <Fade play={play} delay={1.25}>
-            <dl className="mt-9 grid max-w-[560px] grid-cols-3 gap-4 border-t border-foreground/15 pt-5">
-              {STATS.map(([value, label]) => (
-                <div key={label} className="min-w-0">
-                  <dd className="font-mega text-3xl leading-none text-foreground md:text-4xl">
-                    {value}
-                  </dd>
-                  <dt className="mt-1.5 text-[11px] font-semibold uppercase tracking-[0.14em] text-foreground/60">
+          <Fade play={play} delay={1.27}>
+            <dl className="mt-10 grid max-w-[560px] grid-cols-3 gap-3 md:gap-4">
+              {STATS.map(([value, label, tone]) => (
+                <div
+                  key={label}
+                  className={`${tone} rounded-2xl border-2 border-foreground px-3.5 py-3.5 shadow-[4px_4px_0_0_var(--foreground)] transition-transform duration-300 hover:rotate-0 hover:-translate-y-1 md:px-4`}
+                >
+                  <dd className="font-mega text-3xl leading-none md:text-4xl">{value}</dd>
+                  <dt className="mt-1.5 text-[10px] font-bold uppercase leading-tight tracking-[0.12em] opacity-70 md:text-[11px]">
                     {label}
                   </dt>
                 </div>
@@ -166,44 +252,112 @@ export function Hero() {
           </Fade>
         </div>
 
-        {/* illustration panel: its own space, never over the type */}
+        {/* breakout illustration: figure pops out of its panel */}
         <motion.div
-          className="relative min-w-0"
-          initial={{ opacity: 0, y: 32 }}
+          className="relative min-w-0 px-2 pt-10 lg:pt-14"
+          initial={{ opacity: 0, y: 40 }}
           animate={play ? { opacity: 1, y: 0 } : undefined}
-          transition={{ duration: 1.1, ease: SOFT, delay: 0.35 }}
+          transition={{ duration: 1.1, ease: SOFT, delay: 0.3 }}
         >
-          <div className="relative overflow-hidden rounded-[28px] bg-secondary shadow-[0_24px_60px_-24px_oklch(0.2_0.006_270/0.45)] ring-1 ring-foreground/10">
-            {/* motto strip inside the panel, clear of the figure */}
+          {/* offset black slab behind the panel for layered depth */}
+          <div
+            aria-hidden
+            className="absolute inset-x-6 bottom-2 top-[30%] rotate-[2.5deg] rounded-[36px] bg-foreground"
+          />
+          {/* the yellow panel the figure breaks out of */}
+          <div
+            aria-hidden
+            className="absolute inset-x-2 bottom-6 top-[24%] -rotate-1 overflow-hidden rounded-[36px] border-2 border-foreground bg-secondary shadow-[0_30px_70px_-28px_oklch(0.2_0.006_270/0.55)]"
+            style={{
+              backgroundImage:
+                "linear-gradient(150deg, oklch(calc(var(--a-l) + 0.05) var(--a-c) calc(var(--a-h) + 6)), var(--secondary) 55%, oklch(calc(var(--a-l) - 0.06) calc(var(--a-c) + 0.02) calc(var(--a-h) - 12)))",
+            }}
+          >
             <div
-              aria-hidden
-              className="absolute left-5 top-5 z-10 flex items-center gap-3 text-[10px] font-bold uppercase tracking-[0.45em] text-secondary-foreground opacity-[max(0.8,var(--a-solid,0))]"
-            >
-              <span className="inline-block h-px w-8 bg-secondary-foreground/50" />
-              Build · Automate
-            </div>
-            <motion.img
-              src={cutout}
-              alt="Illustration of Bakht Ali Niazi at his desk with a laptop"
-              width={1202}
-              height={776}
-              fetchPriority="high"
-              className="block aspect-[1202/776] w-full object-cover object-[72%_bottom]"
-              initial={{ scale: 1.06 }}
-              animate={play ? { scale: 1 } : undefined}
-              transition={{ duration: 1.6, ease: SOFT, delay: 0.35 }}
+              className="absolute inset-0 opacity-25"
+              style={{
+                backgroundImage:
+                  "radial-gradient(oklch(0.16 0.005 270 / 0.5) 1.8px, transparent 1.9px)",
+                backgroundSize: "24px 24px",
+              }}
             />
+            <div className="absolute -right-16 -top-16 size-56 rounded-full border-[3px] border-dashed border-secondary-foreground/30 animate-spin-slow" />
+            <div className="absolute bottom-16 left-5 flex items-center gap-3 text-[10px] font-black uppercase tracking-[0.45em] text-secondary-foreground/80">
+              <span className="inline-block h-[3px] w-8 bg-secondary-foreground/60" />
+              Build · Automate · Scale
+            </div>
           </div>
-          {/* name plate overlapping the panel edge only, not the headline */}
-          <Fade
+
+          {/* the figure itself: bigger than the panel, head and shoulders above it */}
+          <motion.img
+            src={cutout}
+            alt="Illustration of Bakht Ali Niazi at his desk with a laptop"
+            width={1202}
+            height={776}
+            fetchPriority="high"
+            className="relative z-10 mx-auto block w-[108%] max-w-none -translate-x-[4%] drop-shadow-[0_24px_28px_oklch(0.2_0.006_270/0.35)]"
+            initial={{ y: 56, scale: 0.96 }}
+            animate={play ? { y: 0, scale: 1 } : undefined}
+            transition={{ duration: 1.3, ease: SOFT, delay: 0.4 }}
+          />
+
+          <Sticker play={play} delay={1.15} className="left-0 top-[16%] -rotate-6">
+            AI Voice Agents
+          </Sticker>
+          <Sticker
             play={play}
             delay={1.3}
-            className="absolute -bottom-4 left-5 rounded-full bg-foreground px-4 py-2 text-[11px] font-bold uppercase tracking-[0.18em] text-background shadow-lg"
+            floatDelay="1.2s"
+            className="right-0 top-[42%] rotate-3"
+            tone="bg-foreground text-background"
+          >
+            800+ Automations
+          </Sticker>
+          <Sticker
+            play={play}
+            delay={1.45}
+            floatDelay="2.1s"
+            className="bottom-[13%] left-1 rotate-2"
+            tone="bg-[#25D366] text-[#0b2915]"
+          >
+            Missed Calls Answered
+          </Sticker>
+
+          {/* name plate on the panel's bottom edge */}
+          <Fade
+            play={play}
+            delay={1.55}
+            className="absolute -bottom-1 left-1/2 z-20 -translate-x-1/2 whitespace-nowrap rounded-full border-2 border-foreground bg-foreground px-4 py-2 text-[11px] font-black uppercase tracking-[0.18em] text-background shadow-[4px_4px_0_0_var(--secondary)]"
           >
             AI agents · Automation · CRM
           </Fade>
         </motion.div>
       </div>
+
+      {/* black ticker band */}
+      <motion.div
+        aria-hidden
+        className="relative z-10 -rotate-1 scale-[1.02] border-y-2 border-foreground bg-foreground py-3 text-background"
+        initial={{ opacity: 0, y: 24 }}
+        animate={play ? { opacity: 1, y: 0 } : undefined}
+        transition={{ duration: 0.9, ease: SOFT, delay: 1.35 }}
+      >
+        <div className="flex w-max animate-marquee items-center">
+          {[0, 1].map((copy) => (
+            <span key={copy} className="flex shrink-0 items-center">
+              {[...TICKER, ...TICKER].map((item, i) => (
+                <span
+                  key={i}
+                  className="flex items-center gap-6 pr-6 font-mega text-lg uppercase tracking-wide md:text-xl"
+                >
+                  {item}
+                  <Sparkles className="size-4 shrink-0 text-secondary" />
+                </span>
+              ))}
+            </span>
+          ))}
+        </div>
+      </motion.div>
     </section>
   );
 }
