@@ -430,10 +430,15 @@ body {
     margin-block: -0.12em;
   }
   /* Display sizes: each fits its longest word (measured in Anton em-widths) inside the gutters. */
-  /* Poster headline: AI AUTOMATION spans the full width, capped so both lines fit the
-     viewport height with clear room for the list, buttons and subtext below */
+  /* Split hero headline: sized to the copy column so AI AUTOMATION always fits on
+     one line with nothing over it, phones included */
   .fs-hero {
-    font-size: max(2.5rem, min(calc((100vw - 2rem) / 6), calc((100svh - 24rem) / 2.35)));
+    font-size: clamp(2.4rem, 13.5vw, 5.25rem);
+  }
+  @media (min-width: 1024px) {
+    .fs-hero {
+      font-size: clamp(4.25rem, 6.2vw, 6.75rem);
+    }
   }
   /* The one accent style for headings on cream: black text on a bright yellow marker block.
      The band is drawn only over Anton's cap height (caps sit 0.32em-1.18em down the 1.51em content
