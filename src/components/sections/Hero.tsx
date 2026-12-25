@@ -282,9 +282,15 @@ export function Hero() {
               }}
             />
             <div className="absolute -right-16 -top-16 size-56 rounded-full border-[3px] border-dashed border-secondary-foreground/30 animate-spin-slow" />
-            <div className="absolute bottom-16 left-5 flex items-center gap-3 text-[10px] font-black uppercase tracking-[0.45em] text-secondary-foreground/80">
+            <div
+              className="absolute left-3 top-1/2 -translate-y-1/2 select-none font-mega text-[110px] leading-none tracking-tight text-transparent opacity-30 md:text-[150px]"
+              style={{ WebkitTextStroke: "2.5px var(--secondary-foreground)" }}
+            >
+              AI
+            </div>
+            <div className="absolute bottom-5 left-5 flex items-center gap-3 text-[10px] font-black uppercase tracking-[0.45em] text-secondary-foreground/80">
               <span className="inline-block h-[3px] w-8 bg-secondary-foreground/60" />
-              Build · Automate · Scale
+              Build · Automate
             </div>
           </div>
 
@@ -295,7 +301,7 @@ export function Hero() {
             width={1202}
             height={776}
             fetchPriority="high"
-            className="relative z-10 mx-auto block w-[108%] max-w-none -translate-x-[4%] drop-shadow-[0_24px_28px_oklch(0.2_0.006_270/0.35)]"
+            className="relative z-10 mx-auto block w-[112%] max-w-none -translate-x-[7%] drop-shadow-[0_24px_28px_oklch(0.2_0.006_270/0.35)]"
             initial={{ y: 56, scale: 0.96 }}
             animate={play ? { y: 0, scale: 1 } : undefined}
             transition={{ duration: 1.3, ease: SOFT, delay: 0.4 }}
@@ -308,7 +314,7 @@ export function Hero() {
             play={play}
             delay={1.3}
             floatDelay="1.2s"
-            className="right-0 top-[42%] rotate-3"
+            className="right-3 top-[42%] rotate-3"
             tone="bg-foreground text-background"
           >
             800+ Automations
