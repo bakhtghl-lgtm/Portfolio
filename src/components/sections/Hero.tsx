@@ -251,11 +251,6 @@ export function Hero() {
           animate={play ? { opacity: 1, y: 0 } : undefined}
           transition={{ duration: 1.1, ease: SOFT, delay: 0.3 }}
         >
-          {/* offset black slab behind the panel for layered depth */}
-          <div
-            aria-hidden
-            className="absolute inset-x-4 -bottom-2 top-[30%] rotate-[3deg] rounded-[36px] bg-foreground"
-          />
           {/*
             Panel + figure rotate together as one card, so the table's edges stay
             flush with the panel on every side (a tilted panel behind a straight
@@ -265,7 +260,7 @@ export function Hero() {
           {/* the yellow panel the figure breaks out of */}
           <div
             aria-hidden
-            className="absolute inset-x-2 bottom-0 top-[24%] overflow-hidden rounded-[36px] border-2 border-foreground bg-secondary shadow-[14px_18px_0_-6px_oklch(0.2_0.006_270/0.9),0_44px_80px_-24px_oklch(0.2_0.006_270/0.65)]"
+            className="absolute inset-x-2 bottom-0 top-[24%] overflow-hidden rounded-[36px] border-2 border-foreground bg-secondary shadow-[0_24px_50px_-20px_oklch(0.2_0.006_270/0.35),0_8px_20px_-8px_oklch(0.2_0.006_270/0.18)]"
             style={{
               backgroundImage:
                 "linear-gradient(150deg, oklch(calc(var(--a-l) + 0.05) var(--a-c) calc(var(--a-h) + 6)), var(--secondary) 55%, oklch(calc(var(--a-l) - 0.06) calc(var(--a-c) + 0.02) calc(var(--a-h) - 12)))",
