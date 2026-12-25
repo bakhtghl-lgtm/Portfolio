@@ -180,7 +180,7 @@ export function Hero() {
               className="absolute left-5 top-5 z-10 flex items-center gap-3 text-[10px] font-bold uppercase tracking-[0.45em] text-secondary-foreground opacity-[max(0.8,var(--a-solid,0))]"
             >
               <span className="inline-block h-px w-8 bg-secondary-foreground/50" />
-              Build · Design · Automate
+              Build · Automate
             </div>
             <motion.img
               src={cutout}
