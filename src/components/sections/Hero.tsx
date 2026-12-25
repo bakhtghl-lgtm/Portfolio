@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import { ArrowUpRight, Bot, Database, Sparkles, Workflow } from "lucide-react";
+import { ArrowUpRight, Bot, Database, Workflow } from "lucide-react";
 import cutout from "@/assets/hero-figure.webp";
 import { useIntroDone } from "../fx/Preloader";
 import { scrollToId } from "../fx/SmoothScroll";
@@ -137,10 +137,19 @@ export function Hero() {
         {/* copy column */}
         <div className="relative z-10 min-w-0">
           <Fade play={play} delay={0.05}>
-            <p className="inline-flex -rotate-1 items-center gap-2.5 rounded-full border-2 border-foreground bg-foreground px-4 py-2 text-[11px] font-black uppercase tracking-[0.28em] text-background shadow-[4px_4px_0_0_var(--secondary)]">
-              <Sparkles className="size-3.5 text-secondary" aria-hidden />
-              Bakht Ali Niazi
-            </p>
+            {/* name masthead: solid + outline display type, letterspaced surname */}
+            <div aria-label="Bakht Ali Niazi" className="select-none">
+              <p aria-hidden className="font-mega leading-[0.9] text-[clamp(2.1rem,5.2vw,3.6rem)] tracking-[0.01em] text-foreground">
+                BAKHT{" "}
+                <span className="text-transparent [-webkit-text-stroke:2px_var(--foreground)]">ALI</span>
+                <span className="ml-2 inline-block size-[0.16em] bg-secondary align-baseline" />
+              </p>
+              <p aria-hidden className="mt-2 flex items-center gap-3 text-[11px] font-black uppercase text-foreground/80">
+                <span className="h-[2px] w-10 bg-secondary" />
+                <span className="tracking-[0.62em]">Niazi</span>
+                <span className="tracking-[0.3em] text-foreground/50">Est. 2023 · Pakistan</span>
+              </p>
+            </div>
           </Fade>
 
           <h1 className="relative mt-6 font-mega fs-hero leading-[0.98] text-foreground">

@@ -1,6 +1,6 @@
 import { ArrowUpRight, Check, ShieldCheck } from "lucide-react";
 import { motion } from "framer-motion";
-import type { ReactNode } from "react";
+import { useEffect, useRef, type ReactNode } from "react";
 import { Eyebrow, MaskText } from "../fx/Reveal";
 
 /**
@@ -545,8 +545,20 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
 }
 
 export function Portfolio() {
+  const ref = useRef<HTMLElement>(null);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const io = new IntersectionObserver(
+      ([e]) => el.classList.toggle("fx-paused", !e.isIntersecting),
+      { rootMargin: "120px" },
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
   return (
     <section
+      ref={ref}
       id="portfolio"
       className="relative overflow-x-clip px-4 pb-24 pt-24 md:px-10 md:pb-32 md:pt-40"
     >

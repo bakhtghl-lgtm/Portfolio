@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import {
   poseAbout,
   poseServices,
@@ -11,151 +11,181 @@ import {
 import {
   AnimatePresence,
   motion,
+  useMotionValue,
   useReducedMotion,
-  useScroll,
   useSpring,
   useTransform,
   useVelocity,
+  useScroll,
 } from "framer-motion";
 
 /**
- * Companion mascot: Bakht's hero character follows the visitor down the page,
- * docked in the corner, gently floating, tilting with scroll velocity, and
- * explaining each section in a speech bubble. Transform/opacity only.
- * Hidden while the hero (with the full-size figure) is on screen.
+ * Travelling mascot: small full-body chibi Bakht floats around the whole
+ * screen as you scroll. Each section has an anchor spot near its important
+ * content; he glides there (spring, transform-only), points/explains with a
+ * per-section pose, and a speech bubble appears above him. Alternating
+ * sides so he visibly travels across the screen. Hidden in the hero.
+ * Mobile: smaller, edge-docked, never over text/CTAs. Pointer-events none.
  */
 
-const LINES: Record<string, { text: string; rotate: number; scale: number; pose: string }> = {
-  about: { text: "That's me. Systems over tools.", rotate: -2, scale: 1, pose: poseAbout },
-  services: { text: "Pick a bottleneck, I build the fix.", rotate: 2, scale: 1.03, pose: poseServices },
-  skills: { text: "My toolkit. GoHighLevel is just one tool.", rotate: -3, scale: 1, pose: poseSkills },
-  resume: { text: "Agencies and direct clients, since 2023.", rotate: 1.5, scale: 1.02, pose: poseResume },
-  portfolio: { text: "Real builds, client names hidden.", rotate: -2, scale: 1.05, pose: posePortfolio },
-  testimonial: { text: "Don't take my word for it.", rotate: 2.5, scale: 1, pose: poseTestimonial },
-  contact: { text: "Tell me what's breaking. Let's fix it.", rotate: -1.5, scale: 1.06, pose: poseContact },
+type Spot = {
+  text: string;
+  pose: string;
+  side: "left" | "right";
+  /** anchor as fraction of viewport width/height (desktop) */
+  x: number;
+  y: number;
+  flip?: boolean;
 };
+
+const SPOTS: Record<string, Spot> = {
+  about:     { text: "That's me. Systems over tools.", pose: poseAbout, side: "right", x: 0.965, y: 0.52 },
+  services:  { text: "Pick a bottleneck, I build the fix.", pose: poseServices, side: "left", x: 0.035, y: 0.42 },
+  skills:    { text: "My toolkit. GoHighLevel is just one tool.", pose: poseSkills, side: "right", x: 0.9655, y: 0.46 },
+  resume:    { text: "Agencies and direct clients, since 2023.", pose: poseResume, side: "left", x: 0.035, y: 0.5 },
+  portfolio: { text: "Real builds, client names hidden.", pose: posePortfolio, side: "right", x: 0.965, y: 0.4 },
+  testimonial:{ text: "Don't take my word for it.", pose: poseTestimonial, side: "left", x: 0.035, y: 0.48 },
+  contact:   { text: "Tell me what's breaking. Let's fix it.", pose: poseContact, side: "right", x: 0.965, y: 0.34 },
+};
+const ORDER = Object.keys(SPOTS);
 
 export function Mascot() {
   const [active, setActive] = useState<string | null>(null);
   const reduced = useReducedMotion();
+  const raf = useRef(0);
+
+  const tx = useMotionValue(0);
+  const ty = useMotionValue(0);
+  const x = useSpring(tx, { stiffness: 55, damping: 16, mass: 0.7 });
+  const y = useSpring(ty, { stiffness: 55, damping: 16, mass: 0.7 });
 
   const { scrollY } = useScroll();
   const velocity = useVelocity(scrollY);
   const smoothVelocity = useSpring(velocity, { stiffness: 70, damping: 22, mass: 0.4 });
-  const tilt = useTransform(smoothVelocity, [-1600, 0, 1600], reduced ? [0, 0, 0] : [-6, 0, 6]);
-  const drift = useTransform(smoothVelocity, [-1600, 0, 1600], reduced ? [0, 0, 0] : [10, 0, -10]);
+  const tilt = useTransform(smoothVelocity, [-1600, 0, 1600], reduced ? [0, 0, 0] : [-7, 0, 7]);
 
   useEffect(() => {
-    Object.values(LINES).forEach(({ pose }) => { const i = new Image(); i.src = pose; });
-    const sections = Object.keys(LINES)
-      .map((id) => document.getElementById(id))
-      .filter((el): el is HTMLElement => el !== null);
-    if (!sections.length) return;
-    const io = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) {
-          if (entry.isIntersecting) setActive(entry.target.id);
-        }
-      },
-      { rootMargin: "-42% 0px -42% 0px" },
-    );
-    sections.forEach((s) => io.observe(s));
-    const onScroll = () => {
-      if (window.scrollY < window.innerHeight * 0.55) setActive(null);
-    };
-    window.addEventListener("scroll", onScroll, { passive: true });
-    onScroll();
-    return () => {
-      io.disconnect();
-      window.removeEventListener("scroll", onScroll);
-    };
-  }, []);
 
-  const line = active ? LINES[active] : null;
+    const place = () => {
+      raf.current = 0;
+      const vw = window.innerWidth;
+      const vh = window.innerHeight;
+      const mobile = vw < 640;
+      const size = mobile ? 58 : 86;
+      if (window.scrollY < vh * 0.55) { setActive(null); return; }
+      const mid = window.scrollY + vh / 2;
+      let current: string | null = null;
+      let progress = 0;
+      for (const id of ORDER) {
+        const el = document.getElementById(id);
+        if (!el) continue;
+        const top = el.offsetTop;
+        const bottom = top + el.offsetHeight;
+        if (mid >= top && mid < bottom) {
+          current = id;
+          progress = Math.min(1, Math.max(0, (mid - top) / el.offsetHeight));
+          break;
+        }
+        if (mid >= bottom) { current = id; progress = 1; }
+      }
+      if (!current) { setActive(null); return; }
+      setActive((prev) => (prev === current ? prev : current));
+      const spot = SPOTS[current];
+      // glide target: anchor + gentle travel drift as you move through section
+      const driftX = Math.sin(progress * Math.PI) * (spot.side === "left" ? 26 : -26);
+      const driftY = (progress - 0.5) * vh * 0.16;
+      const px = mobile
+        ? (spot.side === "left" ? 8 : vw - size - 8)
+        : Math.min(vw - size - 10, Math.max(10, spot.x * vw - size / 2)) + driftX;
+      const py = mobile
+        ? vh * 0.74 + driftY * 0.4
+        : Math.min(vh - size * 1.5 - 12, Math.max(84, spot.y * vh)) + driftY;
+      if (reduced) { tx.jump(px); ty.jump(py); }
+      else { tx.set(px); ty.set(py); }
+    };
+    const queue = () => { if (!raf.current) raf.current = requestAnimationFrame(place); };
+    place();
+    window.addEventListener("scroll", queue, { passive: true });
+    window.addEventListener("resize", queue);
+    return () => {
+      window.removeEventListener("scroll", queue);
+      window.removeEventListener("resize", queue);
+      if (raf.current) cancelAnimationFrame(raf.current);
+    };
+  }, [reduced, tx, ty]);
+
+  const spot = active ? SPOTS[active] : null;
+  useEffect(() => {
+    if (!active) return;
+    const next = ORDER[ORDER.indexOf(active) + 1];
+    if (next) { const i = new Image(); i.src = SPOTS[next].pose; }
+  }, [active]);
 
   return (
     <motion.div
       aria-hidden
-      className="pointer-events-none fixed bottom-3 right-3 z-40 sm:bottom-6 sm:right-6"
+      className="pointer-events-none fixed left-0 top-0 z-40 will-change-transform"
+      style={{ x, y }}
       initial={false}
-      animate={
-        line
-          ? { opacity: 1, y: 0, scale: 1 }
-          : { opacity: 0, y: 40, scale: 0.9 }
-      }
+      animate={{ opacity: spot ? 1 : 0, scale: spot ? 1 : 0.7 }}
       transition={{ type: "spring", stiffness: 160, damping: 20 }}
     >
-      <div className="relative w-[84px] sm:w-[142px]">
-        {/* soft glow behind the figure */}
+      <div className="relative w-[58px] sm:w-[86px]">
+        {/* soft glow */}
         <motion.div
-          className="absolute inset-x-0 bottom-0 top-6 rounded-full bg-secondary/35 blur-2xl"
-          animate={reduced ? undefined : { scale: [1, 1.12, 1], opacity: [0.7, 1, 0.7] }}
+          className="absolute inset-x-0 bottom-0 top-8 rounded-full bg-secondary/35 blur-2xl"
+          animate={reduced || !spot ? undefined : { scale: [1, 1.15, 1], opacity: [0.65, 1, 0.65] }}
           transition={{ duration: 4.2, repeat: Infinity, ease: "easeInOut" }}
         />
-        {/* floating dots */}
-        {!reduced &&
-          [
-            { left: "-14%", top: "18%", size: 7, delay: 0 },
-            { left: "96%", top: "34%", size: 5, delay: 1.2 },
-            { left: "-6%", top: "58%", size: 5, delay: 2.1 },
-          ].map((d, i) => (
-            <motion.span
-              key={i}
-              className="absolute rounded-full bg-secondary"
-              style={{ left: d.left, top: d.top, width: d.size, height: d.size }}
-              animate={{ y: [0, -12, 0], opacity: [0.35, 0.9, 0.35] }}
-              transition={{ duration: 3.4, repeat: Infinity, ease: "easeInOut", delay: d.delay }}
-            />
-          ))}
-
-        {/* speech bubble */}
+        {/* speech bubble above */}
         <AnimatePresence mode="wait">
-          {line && (
+          {spot && (
             <motion.div
               key={active}
               initial={{ opacity: 0, y: 10, scale: 0.85, rotate: -3 }}
               animate={{ opacity: 1, y: 0, scale: 1, rotate: 0 }}
               exit={{ opacity: 0, y: -8, scale: 0.9, rotate: 2 }}
               transition={{ type: "spring", stiffness: 320, damping: 20 }}
-              className="absolute bottom-full right-0 mb-2 w-max max-w-[132px] rounded-2xl rounded-br-md border-2 border-[#101014] bg-white px-3 py-2 text-[11px] font-bold leading-snug text-[#101014] shadow-[4px_4px_0_#101014] sm:max-w-[190px] sm:text-xs"
+              className={`absolute bottom-full mb-2 w-max max-w-[118px] rounded-2xl border-2 border-[#101014] bg-white px-2.5 py-1.5 text-[10px] font-bold leading-snug text-[#101014] shadow-[4px_4px_0_#101014] sm:max-w-[168px] sm:px-3 sm:py-2 sm:text-xs ${
+                spot.side === "left" ? "left-0 rounded-bl-md" : "right-0 rounded-br-md"
+              }`}
             >
-              {line.text}
+              {spot.text}
             </motion.div>
           )}
         </AnimatePresence>
 
-        {/* the figure: scroll-velocity tilt + gentle float + per-section pose */}
-        <motion.div style={{ rotate: tilt, y: drift }}>
+        {/* figure: velocity tilt + float bob + per-section full-body pose */}
+        <motion.div style={{ rotate: tilt }}>
           <motion.div
-            animate={
-              reduced
-                ? undefined
-                : { y: [0, -8, 0], rotate: line ? [line.rotate, -line.rotate * 0.6, line.rotate] : 0 }
-            }
-            transition={{ duration: 3.8, repeat: Infinity, ease: "easeInOut" }}
+            animate={reduced || !spot ? undefined : { y: [0, -9, 0], rotate: [0, -2, 0, 2, 0] }}
+            transition={{ duration: 3.6, repeat: Infinity, ease: "easeInOut" }}
           >
-            {/* per-section generated pose, smooth crossfade + pop */}
-            <motion.div
-              className="relative aspect-[512/560] w-full"
-              animate={{ scale: line?.scale ?? 1 }}
-              transition={{ type: "spring", stiffness: 180, damping: 16 }}
-            >
+            <div className="relative aspect-[380/560] w-full">
               <AnimatePresence mode="popLayout" initial={false}>
-                {line && (
+                {spot && (
                   <motion.img
                     key={active}
-                    src={line.pose}
+                    src={spot.pose}
                     alt=""
                     draggable={false}
-                    initial={reduced ? { opacity: 0 } : { opacity: 0, y: 16, scale: 0.88, rotate: line.rotate * 2 }}
+                    loading="lazy"
+                    decoding="async"
+                    initial={reduced ? { opacity: 0 } : { opacity: 0, y: 14, scale: 0.85, rotate: -6 }}
                     animate={{ opacity: 1, y: 0, scale: 1, rotate: 0 }}
-                    exit={reduced ? { opacity: 0 } : { opacity: 0, y: -12, scale: 0.92, rotate: -line.rotate * 2 }}
+                    exit={reduced ? { opacity: 0 } : { opacity: 0, y: -10, scale: 0.9, rotate: 6 }}
                     transition={{ type: "spring", stiffness: 260, damping: 20 }}
-                    className="absolute inset-0 h-full w-full select-none object-contain drop-shadow-[0_10px_16px_rgba(16,16,20,0.28)]"
+                    className="absolute inset-0 h-full w-full select-none object-contain drop-shadow-[0_10px_14px_rgba(16,16,20,0.3)]"
                   />
                 )}
               </AnimatePresence>
-            </motion.div>
+            </div>
+            {/* little ground shadow so feet read as floating */}
+            <motion.div
+              className="mx-auto mt-1 h-2 w-3/5 rounded-full bg-black/25 blur-[3px]"
+              animate={reduced || !spot ? undefined : { scaleX: [1, 0.78, 1], opacity: [0.5, 0.3, 0.5] }}
+              transition={{ duration: 3.6, repeat: Infinity, ease: "easeInOut" }}
+            />
           </motion.div>
         </motion.div>
       </div>

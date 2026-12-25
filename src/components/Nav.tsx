@@ -93,14 +93,14 @@ export function Nav() {
                 open ? "ring-secondary-foreground" : "ring-foreground"
               }`}
             />
-            <span className="overflow-hidden h-[1.4em] whitespace-nowrap text-left">
-              <span className="block transition-transform duration-500 group-hover:-translate-y-full">
-                Bakht Ali®
+            <span className="whitespace-nowrap text-left leading-none">
+              <span className="block font-mega text-[17px] tracking-[0.06em]">
+                BAKHT{" "}
+                <span className="text-transparent [-webkit-text-stroke:1.3px_currentColor]">ALI</span>
+                <span className="ml-1 inline-block size-[5px] bg-secondary align-baseline" />
               </span>
-              <span
-                className={`block transition-transform duration-500 group-hover:-translate-y-full ${open ? "" : "text-highlight"}`}
-              >
-                AI Systems Builder
+              <span className={`mt-1 block text-[8px] font-black uppercase tracking-[0.42em] ${open ? "" : "text-foreground/55"}`}>
+                Niazi · AI Systems
               </span>
             </span>
           </button>

@@ -118,6 +118,8 @@
 .proj-shimmer { background-image: linear-gradient(100deg, transparent 30%, rgba(255,255,255,.45) 50%, transparent 70%); background-size: 220% 100%; animation: proj-shimmer 2.6s ease-in-out infinite; }
 .proj-bar { background-size: 200% 100%; animation: proj-bar 5s linear infinite; }
 .proj-sway { animation: proj-sway 5s ease-in-out infinite; }
+/* pause looping card animations while their section is offscreen */
+.fx-paused, .fx-paused * { animation-play-state: paused !important; }
 @media (prefers-reduced-motion: reduce) {
   .proj-bob, .proj-dash, .proj-flow, .proj-ring, .proj-dot, .proj-pan, .proj-pop,
   .proj-float, .proj-spin-slow, .proj-wave, .proj-shimmer, .proj-bar, .proj-sway { animation: none; }
