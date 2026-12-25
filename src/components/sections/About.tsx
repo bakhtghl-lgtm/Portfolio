@@ -124,7 +124,7 @@ export function About() {
             >
               I&apos;m Bakht Ali Niazi. Since 2023 I&apos;ve launched 350+ funnels, set up 200+ CRM
               systems and built 800+ automations, from quick two-step follow-ups to complete
-              lead-to-close systems. Two white-label agencies trusted me as their senior systems
+              lead-to-close systems. Multiple white-label agencies trusted me as their senior systems
               builder. Today I hold the same seat at VA Hub Pro, and I still work directly with my
               own clients.
             </motion.p>
