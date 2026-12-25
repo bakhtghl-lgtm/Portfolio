@@ -430,10 +430,10 @@ body {
     margin-block: -0.12em;
   }
   /* Display sizes: each fits its longest word (measured in Anton em-widths) inside the gutters. */
-  /* Poster headline: AI SYSTEMS spans the full width, capped so both lines fit the
-     viewport height with room for the list and buttons below */
+  /* Poster headline: AI AUTOMATION spans the full width, capped so both lines fit the
+     viewport height with clear room for the list, buttons and subtext below */
   .fs-hero {
-    font-size: max(2.5rem, min(calc((100vw - 2rem) / 4.75), calc((100svh - 20rem) / 1.95)));
+    font-size: max(2.5rem, min(calc((100vw - 2rem) / 6), calc((100svh - 24rem) / 2.35)));
   }
   /* The one accent style for headings on cream: black text on a bright yellow marker block.
      The band is drawn only over Anton's cap height (caps sit 0.32em-1.18em down the 1.51em content

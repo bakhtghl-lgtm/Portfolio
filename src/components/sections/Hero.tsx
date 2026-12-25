@@ -60,7 +60,7 @@ function Fade({
 }
 
 const HEADLINE =
-  "absolute inset-x-0 top-[calc(var(--header-h)+env(safe-area-inset-top,0px)+0.5rem)] z-10 px-4 font-mega fs-hero leading-[0.92] md:px-6";
+  "absolute inset-x-0 top-[calc(var(--header-h)+env(safe-area-inset-top,0px)+0.5rem)] z-10 px-4 font-mega fs-hero leading-[0.96] md:px-6";
 
 function HeadlineLines({
   play,
@@ -74,10 +74,10 @@ function HeadlineLines({
   return (
     <>
       <motion.span aria-hidden className="gpu block whitespace-nowrap" style={{ x: line1X }}>
-        <Letters text="AI SYSTEMS" play={play} delay={0.1} />
+        <Letters text="AI AUTOMATION" play={play} delay={0.1} />
       </motion.span>
       <motion.span aria-hidden className="gpu block whitespace-nowrap" style={{ x: line2X }}>
-        <Letters text="BUILDER" play={play} delay={0.3} />
+        <Letters text="EXPERT" play={play} delay={0.3} />
         {/* the full stop is a yellow square, the one spot of colour in the type */}
         <motion.span
           className="ml-[0.06em] inline-block size-[0.17em] bg-secondary align-baseline"
@@ -91,7 +91,7 @@ function HeadlineLines({
 }
 
 /**
- * Poster hero: full-width AI SYSTEMS / BUILDER., illustration in front of the type on a yellow
+ * Poster hero: full-width AI AUTOMATION / EXPERT., illustration in front of the type on a yellow
  * panel. The stage pins while you scroll: the headline splits apart and the panel opens until
  * it fills the screen, handing over to the next section.
  */
@@ -141,7 +141,7 @@ export function Hero() {
 
         {/* headline: behind the portrait, in front of the panel */}
         <motion.h1 className={`${HEADLINE} text-foreground`} style={{ opacity: typeFade }}>
-          <span className="sr-only">Bakht Ali Niazi, AI systems and automation builder</span>
+          <span className="sr-only">Bakht Ali Niazi, AI automation expert</span>
           <HeadlineLines play={play} line1X={line1X} line2X={line2X} />
         </motion.h1>
         {/* Where the headline crosses the accent panel it must take the panel's ink: cream type
@@ -188,7 +188,7 @@ export function Hero() {
           play={play}
           delay={1}
           style={{ opacity: uiFade }}
-          className="absolute inset-x-4 z-30 top-[calc(var(--header-h)+env(safe-area-inset-top,0px)+1.75rem+1.9*max(2.5rem,min((100vw-2rem)/4.75,(100svh-20rem)/1.95)))] md:inset-x-6 lg:inset-x-auto lg:left-6 lg:top-auto lg:bottom-10"
+          className="absolute inset-x-4 z-30 top-[calc(var(--header-h)+env(safe-area-inset-top,0px)+2.75rem+2.05*max(2.5rem,min((100vw-2rem)/6,(100svh-24rem)/2.35)))] md:inset-x-6 lg:inset-x-auto lg:left-6 lg:top-auto lg:bottom-10"
         >
           <ul className="space-y-1 font-mega text-2xl leading-[1.05] md:text-3xl dark:[text-shadow:0_1px_2px_oklch(0_0_0/0.7),0_2px_14px_oklch(0_0_0/0.75)]">
             {["AI Voice & Chat Agents", "Automation Systems", "CRM Infrastructure"].map((s) => (
