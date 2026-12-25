@@ -254,12 +254,18 @@ export function Hero() {
           {/* offset black slab behind the panel for layered depth */}
           <div
             aria-hidden
-            className="absolute inset-x-6 bottom-2 top-[30%] rotate-[2.5deg] rounded-[36px] bg-foreground"
+            className="absolute inset-x-4 -bottom-2 top-[30%] rotate-[3deg] rounded-[36px] bg-foreground"
           />
+          {/*
+            Panel + figure rotate together as one card, so the table's edges stay
+            flush with the panel on every side (a tilted panel behind a straight
+            table left yellow wedges and border lines crossing the desk).
+          */}
+          <div className="relative -rotate-1 px-2">
           {/* the yellow panel the figure breaks out of */}
           <div
             aria-hidden
-            className="absolute inset-x-2 bottom-0 top-[24%] -rotate-1 overflow-hidden rounded-[36px] border-2 border-foreground bg-secondary shadow-[0_30px_70px_-28px_oklch(0.2_0.006_270/0.55)]"
+            className="absolute inset-x-2 bottom-0 top-[24%] overflow-hidden rounded-[36px] border-2 border-foreground bg-secondary shadow-[14px_18px_0_-6px_oklch(0.2_0.006_270/0.9),0_44px_80px_-24px_oklch(0.2_0.006_270/0.65)]"
             style={{
               backgroundImage:
                 "linear-gradient(150deg, oklch(calc(var(--a-l) + 0.05) var(--a-c) calc(var(--a-h) + 6)), var(--secondary) 55%, oklch(calc(var(--a-l) - 0.06) calc(var(--a-c) + 0.02) calc(var(--a-h) - 12)))",
@@ -289,11 +295,32 @@ export function Hero() {
             width={1202}
             height={776}
             fetchPriority="high"
-            className="relative z-10 mx-auto block w-full max-w-none [clip-path:inset(0_round_0_0_34px_34px)] drop-shadow-[0_24px_28px_oklch(0.2_0.006_270/0.35)]"
+            className="relative z-10 mx-auto block w-full max-w-none [clip-path:inset(0_round_0_0_34px_34px)]"
             initial={{ y: 56, scale: 0.96 }}
             animate={play ? { y: 0, scale: 1 } : undefined}
             transition={{ duration: 1.3, ease: SOFT, delay: 0.4 }}
           />
+          {/*
+            Fade blend: the desk melts into the panel colour at the bottom and
+            side edges instead of ending on a hard cut line.
+          */}
+          <div
+            aria-hidden
+            className="pointer-events-none absolute inset-x-2 bottom-0 z-20 h-[10%] rounded-b-[34px]"
+            style={{
+              background:
+                "linear-gradient(to bottom, transparent 0%, transparent 45%, oklch(var(--a-l) var(--a-c) var(--a-h) / 0.35) 80%, oklch(var(--a-l) var(--a-c) var(--a-h) / 0.8) 100%)",
+            }}
+          />
+          <div
+            aria-hidden
+            className="pointer-events-none absolute bottom-0 left-2 z-20 h-[14%] w-[6%] rounded-bl-[34px]"
+            style={{
+              background:
+                "linear-gradient(to right, oklch(var(--a-l) var(--a-c) var(--a-h) / 0.65) 0%, transparent 100%)",
+            }}
+          />
+          </div>
 
           <Sticker play={play} delay={1.15} className="left-0 top-[16%] -rotate-6">
             AI Voice Agents
