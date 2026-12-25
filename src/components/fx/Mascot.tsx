@@ -71,7 +71,7 @@ export function Mascot() {
       const vw = window.innerWidth;
       const vh = window.innerHeight;
       const mobile = vw < 640;
-      const size = mobile ? 84 : 136;
+      const size = mobile ? 76 : 120;
       if (window.scrollY < vh * 0.55) { setActive(null); return; }
       const mid = window.scrollY + vh / 2;
       let current: string | null = null;
@@ -130,13 +130,7 @@ export function Mascot() {
       animate={{ opacity: spot ? 1 : 0, scale: spot ? 1 : 0.7 }}
       transition={{ type: "spring", stiffness: 160, damping: 20 }}
     >
-      <div className="relative w-[84px] sm:w-[136px]">
-        {/* soft glow */}
-        <motion.div
-          className="absolute inset-x-0 bottom-0 top-8 rounded-full bg-secondary/35 blur-2xl"
-          animate={reduced || !spot ? undefined : { scale: [1, 1.15, 1], opacity: [0.65, 1, 0.65] }}
-          transition={{ duration: 4.2, repeat: Infinity, ease: "easeInOut" }}
-        />
+      <div className="relative w-[76px] sm:w-[120px]">
         {/* speech bubble above */}
         <AnimatePresence mode="wait">
           {spot && (
@@ -158,17 +152,17 @@ export function Mascot() {
         {/* figure: velocity tilt + float bob + per-section full-body pose */}
         <motion.div style={{ rotate: tilt }}>
           <motion.div
-            animate={reduced || !spot ? undefined : { y: [0, -9, 0], rotate: [0, -2, 0, 2, 0] }}
+            animate={reduced || !spot ? undefined : { y: [0, -7, 0] }}
             transition={{ duration: 3.6, repeat: Infinity, ease: "easeInOut" }}
           >
-            <div className="relative aspect-[3/4] w-full overflow-hidden">
+            <div className="relative aspect-[3/5] w-full overflow-hidden">
               <AnimatePresence mode="popLayout" initial={false}>
                 {spot && (
                   <motion.div
                     key={active}
-                    initial={reduced ? { opacity: 0 } : { opacity: 0, y: 14, scale: 0.85, rotate: -6 }}
+                    initial={reduced ? { opacity: 0 } : { opacity: 0, y: 10, scale: 0.94 }}
                     animate={{ opacity: 1, y: 0, scale: 1, rotate: 0 }}
-                    exit={reduced ? { opacity: 0 } : { opacity: 0, y: -10, scale: 0.9, rotate: 6 }}
+                    exit={reduced ? { opacity: 0 } : { opacity: 0, y: -8, scale: 0.96 }}
                     transition={{ type: "spring", stiffness: 260, damping: 20 }}
                     className="absolute inset-0"
                   >
@@ -179,18 +173,12 @@ export function Mascot() {
                       draggable={false}
                       loading="lazy"
                       decoding="async"
-                      className="absolute inset-0 h-full w-full select-none object-contain object-bottom drop-shadow-[0_10px_14px_rgba(16,16,20,0.3)]"
+                      className="absolute inset-0 h-full w-full select-none object-contain object-bottom"
                     />
                   </motion.div>
                 )}
               </AnimatePresence>
             </div>
-            {/* little ground shadow so feet read as floating */}
-            <motion.div
-              className="mx-auto mt-1 h-2 w-3/5 rounded-full bg-black/25 blur-[3px]"
-              animate={reduced || !spot ? undefined : { scaleX: [1, 0.78, 1], opacity: [0.5, 0.3, 0.5] }}
-              transition={{ duration: 3.6, repeat: Infinity, ease: "easeInOut" }}
-            />
           </motion.div>
         </motion.div>
       </div>
