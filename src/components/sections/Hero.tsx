@@ -19,14 +19,6 @@ const STATS: Array<[string, string, string]> = [
   ["200+", "CRM systems set up", "rotate-1 bg-foreground text-background"],
   ["800+", "Automations built", "-rotate-1 bg-background text-foreground"],
 ];
-const TICKER = [
-  "AI Voice Agents",
-  "Automation Systems",
-  "CRM Infrastructure",
-  "Missed Calls Answered",
-  "Leads Qualified in Seconds",
-  "Database Reactivation",
-];
 
 /** Per-letter slide-up reveal inside a glyph-safe mask. Spaces keep their width. */
 function Letters({ text, play, delay = 0 }: { text: string; play: boolean; delay?: number }) {
@@ -106,7 +98,7 @@ function Sticker({
 /**
  * Premium poster hero: readable type on the left, the illustration breaking out of
  * its yellow panel on the right (head and shoulders above the frame, stickers on
- * the edges), and a black ticker band along the bottom. Nothing ever sits over
+ * the edges). The single marquee band below the hero lives in About. Nothing sits over
  * the headline letters, so it reads at a glance on desktop and phone alike.
  */
 export function Hero() {
@@ -267,7 +259,7 @@ export function Hero() {
           {/* the yellow panel the figure breaks out of */}
           <div
             aria-hidden
-            className="absolute inset-x-2 bottom-6 top-[24%] -rotate-1 overflow-hidden rounded-[36px] border-2 border-foreground bg-secondary shadow-[0_30px_70px_-28px_oklch(0.2_0.006_270/0.55)]"
+            className="absolute inset-x-2 bottom-0 top-[24%] -rotate-1 overflow-hidden rounded-[36px] border-2 border-foreground bg-secondary shadow-[0_30px_70px_-28px_oklch(0.2_0.006_270/0.55)]"
             style={{
               backgroundImage:
                 "linear-gradient(150deg, oklch(calc(var(--a-l) + 0.05) var(--a-c) calc(var(--a-h) + 6)), var(--secondary) 55%, oklch(calc(var(--a-l) - 0.06) calc(var(--a-c) + 0.02) calc(var(--a-h) - 12)))",
@@ -288,10 +280,6 @@ export function Hero() {
             >
               AI
             </div>
-            <div className="absolute bottom-5 left-5 flex items-center gap-3 text-[10px] font-black uppercase tracking-[0.45em] text-secondary-foreground/80">
-              <span className="inline-block h-[3px] w-8 bg-secondary-foreground/60" />
-              Build · Automate
-            </div>
           </div>
 
           {/* the figure itself: bigger than the panel, head and shoulders above it */}
@@ -301,7 +289,7 @@ export function Hero() {
             width={1202}
             height={776}
             fetchPriority="high"
-            className="relative z-10 mx-auto block w-[112%] max-w-none -translate-x-[7%] drop-shadow-[0_24px_28px_oklch(0.2_0.006_270/0.35)]"
+            className="relative z-10 mx-auto block w-full max-w-none [clip-path:inset(0_round_0_0_34px_34px)] drop-shadow-[0_24px_28px_oklch(0.2_0.006_270/0.35)]"
             initial={{ y: 56, scale: 0.96 }}
             animate={play ? { y: 0, scale: 1 } : undefined}
             transition={{ duration: 1.3, ease: SOFT, delay: 0.4 }}
@@ -340,30 +328,6 @@ export function Hero() {
         </motion.div>
       </div>
 
-      {/* black ticker band */}
-      <motion.div
-        aria-hidden
-        className="relative z-10 -rotate-1 scale-[1.02] border-y-2 border-foreground bg-foreground py-3 text-background"
-        initial={{ opacity: 0, y: 24 }}
-        animate={play ? { opacity: 1, y: 0 } : undefined}
-        transition={{ duration: 0.9, ease: SOFT, delay: 1.35 }}
-      >
-        <div className="flex w-max animate-marquee items-center">
-          {[0, 1].map((copy) => (
-            <span key={copy} className="flex shrink-0 items-center">
-              {[...TICKER, ...TICKER].map((item, i) => (
-                <span
-                  key={i}
-                  className="flex items-center gap-6 pr-6 font-mega text-lg uppercase tracking-wide md:text-xl"
-                >
-                  {item}
-                  <Sparkles className="size-4 shrink-0 text-secondary" />
-                </span>
-              ))}
-            </span>
-          ))}
-        </div>
-      </motion.div>
     </section>
   );
 }

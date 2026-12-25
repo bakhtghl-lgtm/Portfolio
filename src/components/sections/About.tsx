@@ -59,9 +59,9 @@ const band = [
   "HubSpot",
 ];
 
-function Band({ reverse = false }: { reverse?: boolean }) {
+function Band() {
   return (
-    <VelocityMarquee baseVelocity={reverse ? -2 : 2}>
+    <VelocityMarquee baseVelocity={1.4}>
       {band.map((b) => (
         <span key={b} className="flex items-center gap-8 pr-8 font-mega text-5xl md:text-7xl">
           {b}
@@ -98,16 +98,10 @@ export function About() {
 
   return (
     <>
-      {/* crossing marquee bands */}
-      {/* rotated bands are wider than the viewport: clip them here, not on <body>.
-          The gap equals their combined tilt across the width (tan 3° + tan 2° ≈ 0.087 / 2), so the
-          bands converge at the left edge without ever covering each other's text. */}
-      <div className="relative z-10 overflow-x-clip py-16 md:py-24">
-        <div className="-rotate-3 bg-secondary text-secondary-foreground py-4 md:py-5 shadow-glow">
+      {/* one clean marquee band under the hero (was three stacked moving lines) */}
+      <div className="relative z-10 overflow-x-clip pt-14 md:pt-20">
+        <div className="border-y-2 border-foreground bg-secondary text-secondary-foreground py-5 md:py-6 shadow-glow">
           <Band />
-        </div>
-        <div className="rotate-2 mt-[calc(4.4vw+0.25rem)] bg-foreground text-background py-4 md:py-5 opacity-95">
-          <Band reverse />
         </div>
       </div>
 
