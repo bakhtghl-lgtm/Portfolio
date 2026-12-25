@@ -33,7 +33,7 @@ function ChatVisual() {
     { text: "Booked. Calendar invite sent ✓", mine: true, delay: 1.15 },
   ];
   return (
-    <div className="absolute inset-0 flex flex-col justify-center gap-2.5 px-6 sm:px-10">
+    <div className="absolute inset-0 flex flex-col justify-center gap-2 px-5 pt-8 sm:gap-2.5 sm:px-10 sm:pt-6">
       {bubbles.map((b) => (
         <motion.div
           key={b.text}
@@ -41,21 +41,38 @@ function ChatVisual() {
           whileInView={{ opacity: 1, y: 0, scale: 1 }}
           viewport={{ once: true, margin: "-10%" }}
           transition={{ duration: 0.5, ease: EASE, delay: b.delay }}
-          className={`max-w-[78%] rounded-2xl px-4 py-2.5 text-[13px] font-medium leading-snug shadow-lg ${
+          style={{ animationDelay: `${1.9 + b.delay}s` }}
+          className={`proj-bob max-w-[82%] rounded-2xl px-3.5 py-2 text-[12px] sm:max-w-[78%] sm:px-4 sm:py-2.5 sm:text-[13px] font-bold leading-snug ${
             b.mine
-              ? "self-end rounded-br-md bg-secondary text-secondary-foreground"
-              : "self-start rounded-bl-md bg-white/10 text-white backdrop-blur"
+              ? "self-end rounded-br-md bg-[#101014] text-white shadow-[0_14px_30px_-10px_rgba(0,0,0,0.65)]"
+              : "self-start rounded-bl-md bg-white text-[#101014] shadow-[0_14px_30px_-10px_rgba(0,0,0,0.55)]"
           }`}
         >
           {b.text}
         </motion.div>
       ))}
       <motion.div
+        aria-hidden
+        initial={{ opacity: 0 }}
+        whileInView={{ opacity: 1 }}
+        viewport={{ once: true }}
+        transition={{ duration: 0.5, delay: 1.45 }}
+        className="flex w-fit items-center gap-1 self-end rounded-full border-2 border-[#101014] bg-white px-3 py-2 shadow-[3px_3px_0_#101014]"
+      >
+        {[0, 1, 2].map((i) => (
+          <span
+            key={i}
+            className="proj-dot size-1.5 rounded-full bg-[#101014]"
+            style={{ animationDelay: `${i * 0.18}s` }}
+          />
+        ))}
+      </motion.div>
+      <motion.div
         initial={{ opacity: 0, x: -12 }}
         whileInView={{ opacity: 1, x: 0 }}
         viewport={{ once: true }}
         transition={{ duration: 0.5, ease: EASE, delay: 1.5 }}
-        className="mt-1 inline-flex w-fit items-center gap-1.5 rounded-full border border-white/25 bg-black/40 px-3 py-1 text-[10px] font-bold uppercase tracking-[0.18em] text-white"
+        className="mt-1 inline-flex w-fit items-center gap-1.5 rounded-full border-2 border-white bg-[#101014] px-3 py-1 shadow-[0_10px_24px_-8px_rgba(0,0,0,0.7)] text-[10px] font-bold uppercase tracking-[0.18em] text-white"
       >
         <ShieldCheck className="size-3.5 text-secondary" /> Existing clients skipped
       </motion.div>
@@ -78,13 +95,14 @@ function EnrichVisual() {
           whileInView={{ opacity: 1, x: 0 }}
           viewport={{ once: true, margin: "-10%" }}
           transition={{ duration: 0.55, ease: EASE, delay: r.delay }}
-          className="flex items-center justify-between gap-3 rounded-xl border border-white/15 bg-white/[0.07] px-4 py-3 backdrop-blur"
+          style={{ animationDelay: `${1.4 + r.delay}s` }}
+          className="proj-bob flex items-center justify-between gap-3 rounded-xl border-2 border-[#101014] bg-white px-4 py-3 shadow-[5px_5px_0_#101014]"
         >
-          <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-white/60">
+          <span className="text-[10px] font-black uppercase tracking-[0.2em] text-[#101014]/55">
             {r.label}
           </span>
-          <span className="inline-flex items-center gap-2 text-[13px] font-semibold text-white">
-            <span className="grid size-5 place-items-center rounded-full bg-secondary text-secondary-foreground">
+          <span className="inline-flex items-center gap-2 text-[13px] font-black text-[#101014]">
+            <span className="grid size-5 place-items-center rounded-full bg-[#101014] text-white">
               <Check className="size-3" strokeWidth={3.5} />
             </span>
             {r.value}
@@ -93,11 +111,11 @@ function EnrichVisual() {
       ))}
       <motion.div
         aria-hidden
-        className="mt-1 h-1.5 overflow-hidden rounded-full bg-white/10"
+        className="mt-1 h-2.5 overflow-hidden rounded-full border border-[#101014]/60 bg-white/50"
         initial={false}
       >
         <motion.div
-          className="h-full origin-left rounded-full bg-secondary"
+          className="h-full origin-left rounded-full bg-[#101014]"
           initial={{ scaleX: 0 }}
           whileInView={{ scaleX: 1 }}
           viewport={{ once: true }}
@@ -122,8 +140,8 @@ function MigrationVisual() {
               transition={{ duration: 0.5, ease: EASE, delay: i * 0.35 }}
               className={`grid size-[4.5rem] place-items-center rounded-2xl border text-center text-[10px] font-bold uppercase leading-tight tracking-[0.14em] sm:size-24 ${
                 i === 2
-                  ? "border-secondary bg-secondary text-secondary-foreground"
-                  : "border-white/20 bg-white/[0.07] text-white backdrop-blur"
+                  ? "proj-pop border-[#101014] bg-[#101014] text-white shadow-[6px_6px_0_rgba(255,255,255,0.9)]"
+                  : "border-[#101014] bg-white text-[#101014] shadow-[6px_6px_0_#101014]"
               }`}
             >
               {s}
@@ -135,7 +153,7 @@ function MigrationVisual() {
                 whileInView={{ scaleX: 1 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.45, ease: EASE, delay: i * 0.35 + 0.25 }}
-                className="mx-1 h-[3px] w-6 origin-left rounded-full bg-secondary sm:mx-2 sm:w-12"
+                className="proj-flow mx-1 h-[6px] w-6 origin-left rounded-full sm:mx-2 sm:w-12"
               />
             ) : null}
           </div>
@@ -146,7 +164,7 @@ function MigrationVisual() {
         whileInView={{ opacity: 1 }}
         viewport={{ once: true }}
         transition={{ duration: 0.6, delay: 1.1 }}
-        className="rounded-full border border-white/25 bg-black/40 px-4 py-1.5 text-[10px] font-bold uppercase tracking-[0.18em] text-white"
+        className="rounded-full border-2 border-white bg-[#101014] px-4 py-1.5 shadow-[0_10px_24px_-8px_rgba(0,0,0,0.7)] text-[10px] font-bold uppercase tracking-[0.18em] text-white"
       >
         Duplicates cleaned · history kept
       </motion.p>
@@ -173,7 +191,7 @@ function HubVisual() {
               whileInView={{ opacity: 1, scale: 1 }}
               viewport={{ once: true, margin: "-10%" }}
               transition={{ duration: 0.45, ease: EASE, delay: i * 0.18 }}
-              className={`absolute ${pos} rounded-full border border-white/20 bg-white/[0.08] px-3.5 py-1.5 text-[11px] font-semibold text-white backdrop-blur`}
+              className={`absolute ${pos} rounded-full border-2 border-[#101014] bg-white px-3.5 py-1.5 text-[11px] font-black text-[#101014] shadow-[4px_4px_0_#101014]`}
             >
               {s}
             </motion.span>
@@ -190,11 +208,12 @@ function HubVisual() {
               key={d}
               d={d}
               fill="none"
-              stroke="var(--secondary)"
-              strokeWidth="0.8"
+              stroke="#101014"
+              strokeWidth="1.4"
               strokeDasharray="2.5 2.5"
+              className="proj-dash"
               initial={{ pathLength: 0, opacity: 0 }}
-              whileInView={{ pathLength: 1, opacity: 0.85 }}
+              whileInView={{ pathLength: 1, opacity: 1 }}
               viewport={{ once: true }}
               transition={{ duration: 0.7, ease: EASE, delay: 0.3 + i * 0.18 }}
             />
@@ -205,7 +224,7 @@ function HubVisual() {
           whileInView={{ opacity: 1, scale: 1 }}
           viewport={{ once: true }}
           transition={{ duration: 0.55, ease: EASE, delay: 0.55 }}
-          className="absolute left-1/2 top-1/2 grid size-24 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full bg-secondary text-center text-[10px] font-bold uppercase leading-tight tracking-[0.14em] text-secondary-foreground shadow-[0_20px_50px_-15px_rgba(0,0,0,0.7)]"
+          className="proj-ring absolute left-1/2 top-1/2 grid size-24 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full border-[3px] border-white bg-[#101014] text-center text-[10px] font-black uppercase leading-tight tracking-[0.14em] text-white shadow-[0_24px_50px_-12px_rgba(0,0,0,0.75)]"
         >
           One
           <br />
@@ -229,8 +248,8 @@ function HealthVisual() {
             transition={{ duration: 0.35, ease: EASE, delay: i * 0.045 }}
             className={`grid size-9 place-items-center rounded-lg border sm:size-11 ${
               i === 13
-                ? "border-secondary bg-secondary text-secondary-foreground"
-                : "border-white/15 bg-white/[0.07] text-white/70"
+                ? "proj-pop border-[#101014] bg-[#101014] text-white shadow-[4px_4px_0_rgba(255,255,255,0.9)]"
+                : "border-[#101014] bg-white text-[#101014] shadow-[3px_3px_0_#101014]"
             }`}
           >
             <Check className="size-4" strokeWidth={3} />
@@ -242,7 +261,7 @@ function HealthVisual() {
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true }}
         transition={{ duration: 0.5, delay: 0.9 }}
-        className="text-[10px] font-bold uppercase tracking-[0.22em] text-white/70"
+        className="rounded-full bg-[#101014] px-4 py-1.5 text-[10px] font-black uppercase tracking-[0.22em] text-white"
       >
         Every account checked, every week
       </motion.p>
@@ -259,14 +278,14 @@ function SyncVisual() {
           whileInView={{ opacity: 1, x: 0 }}
           viewport={{ once: true, margin: "-10%" }}
           transition={{ duration: 0.55, ease: EASE }}
-          className="w-32 rounded-2xl border border-white/20 bg-white/[0.07] p-4 backdrop-blur sm:w-36"
+          className="proj-bob w-32 rounded-2xl border-2 border-[#101014] bg-white p-4 shadow-[6px_6px_0_#101014] sm:w-36"
         >
-          <div className="h-2 w-10 rounded-full bg-secondary" />
+          <div className="h-2 w-10 rounded-full bg-[#101014]" />
           <div className="mt-3 space-y-1.5">
-            <div className="h-1.5 rounded-full bg-white/25" />
-            <div className="h-1.5 w-2/3 rounded-full bg-white/25" />
+            <div className="h-1.5 rounded-full bg-[#101014]/20" />
+            <div className="h-1.5 w-2/3 rounded-full bg-[#101014]/20" />
           </div>
-          <p className="mt-3 text-[9px] font-bold uppercase tracking-[0.18em] text-white/60">
+          <p className="mt-3 text-[9px] font-black uppercase tracking-[0.18em] text-[#101014]/60">
             Payments
           </p>
         </motion.div>
@@ -276,7 +295,7 @@ function SyncVisual() {
           whileInView={{ scale: 1, rotate: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.55, ease: EASE, delay: 0.4 }}
-          className="grid size-12 shrink-0 place-items-center rounded-full bg-secondary text-secondary-foreground shadow-lg"
+          className="proj-ring grid size-12 shrink-0 place-items-center rounded-full border-[3px] border-white bg-[#101014] text-white shadow-[0_16px_34px_-10px_rgba(0,0,0,0.8)]"
         >
           <Check className="size-6" strokeWidth={3} />
         </motion.div>
@@ -285,23 +304,23 @@ function SyncVisual() {
           whileInView={{ opacity: 1, x: 0 }}
           viewport={{ once: true, margin: "-10%" }}
           transition={{ duration: 0.55, ease: EASE, delay: 0.2 }}
-          className="w-32 rounded-2xl border border-white/20 bg-white/[0.07] p-4 backdrop-blur sm:w-36"
+          className="proj-bob w-32 rounded-2xl border-2 border-[#101014] bg-white p-4 shadow-[6px_6px_0_#101014] sm:w-36"
         >
           <div className="space-y-1.5">
             <div className="flex justify-between">
-              <span className="h-1.5 w-12 rounded-full bg-white/25" />
-              <span className="h-1.5 w-6 rounded-full bg-secondary" />
+              <span className="h-1.5 w-12 rounded-full bg-[#101014]/20" />
+              <span className="h-1.5 w-6 rounded-full bg-[#101014]" />
             </div>
             <div className="flex justify-between">
-              <span className="h-1.5 w-10 rounded-full bg-white/25" />
-              <span className="h-1.5 w-6 rounded-full bg-secondary" />
+              <span className="h-1.5 w-10 rounded-full bg-[#101014]/20" />
+              <span className="h-1.5 w-6 rounded-full bg-[#101014]" />
             </div>
             <div className="flex justify-between">
-              <span className="h-1.5 w-14 rounded-full bg-white/25" />
-              <span className="h-1.5 w-6 rounded-full bg-secondary" />
+              <span className="h-1.5 w-14 rounded-full bg-[#101014]/20" />
+              <span className="h-1.5 w-6 rounded-full bg-[#101014]" />
             </div>
           </div>
-          <p className="mt-3 text-[9px] font-bold uppercase tracking-[0.18em] text-white/60">
+          <p className="mt-3 text-[9px] font-black uppercase tracking-[0.18em] text-[#101014]/60">
             Accounting
           </p>
         </motion.div>
@@ -311,7 +330,7 @@ function SyncVisual() {
         whileInView={{ opacity: 1 }}
         viewport={{ once: true }}
         transition={{ duration: 0.6, delay: 0.9 }}
-        className="rounded-full border border-white/25 bg-black/40 px-4 py-1.5 text-[10px] font-bold uppercase tracking-[0.18em] text-white"
+        className="rounded-full border-2 border-white bg-[#101014] px-4 py-1.5 shadow-[0_10px_24px_-8px_rgba(0,0,0,0.7)] text-[10px] font-bold uppercase tracking-[0.18em] text-white"
       >
         Bug isolated · sync restored
       </motion.p>
@@ -412,19 +431,27 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: "-8%" }}
       transition={{ duration: 0.8, ease: EASE, delay: (index % 2) * 0.12 }}
-      className="surface-dark group overflow-hidden rounded-[1.75rem] border border-black/60 bg-[#101014] text-white shadow-[0_40px_80px_-50px_rgba(0,0,0,0.55)] transition-transform duration-500 hover:-translate-y-1.5"
+      className="surface-dark group overflow-hidden rounded-[1.75rem] border-2 border-black bg-[#101014] text-white transition-all duration-500 hover:-translate-y-2"
+      style={{
+        boxShadow: `0 34px 70px -28px oklch(0.55 0.2 ${project.hue} / 0.75), 0 18px 36px -18px rgba(0,0,0,0.65)`,
+      }}
     >
-      <div className="relative aspect-[4/3.6] overflow-hidden bg-[#101014] sm:aspect-[16/10]">
+      <div
+        className="proj-pan relative aspect-[4/3.6] overflow-hidden sm:aspect-[16/10]"
+        style={{
+          backgroundImage: `radial-gradient(circle at 18% 0%, oklch(0.9 0.16 ${project.hue}) 0%, transparent 52%), radial-gradient(circle at 95% 105%, oklch(0.62 0.24 ${(project.hue + 55) % 360}) 0%, transparent 58%), linear-gradient(135deg, oklch(0.8 0.19 ${project.hue}) 0%, oklch(0.68 0.21 ${project.hue}) 48%, oklch(0.56 0.22 ${(project.hue + 38) % 360}) 100%)`,
+        }}
+      >
         <div
           aria-hidden
-          className="absolute inset-0"
+          className="absolute inset-0 opacity-70 transition-transform duration-700 ease-out group-hover:scale-110"
           style={{
-            backgroundImage: `radial-gradient(circle at 28% 18%, oklch(0.88 0.18 ${project.hue} / 0.32), transparent 58%), radial-gradient(circle at 85% 90%, oklch(0.7 0.16 ${project.hue} / 0.18), transparent 55%)`,
+            backgroundImage: `radial-gradient(circle at 82% 12%, oklch(1 0 0 / 0.55), transparent 34%), radial-gradient(circle at 8% 92%, oklch(0.3 0.14 ${project.hue} / 0.45), transparent 42%)`,
           }}
         />
         <div
           aria-hidden
-          className="absolute inset-0 opacity-[0.13]"
+          className="absolute inset-0 opacity-[0.22]"
           style={{
             backgroundImage:
               "linear-gradient(oklch(1 0 0 / 0.5) 1px, transparent 1px), linear-gradient(90deg, oklch(1 0 0 / 0.5) 1px, transparent 1px)",
@@ -433,21 +460,33 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
         />
         <span
           aria-hidden
-          className="absolute -right-2 -top-4 select-none font-mega text-[6.5rem] leading-none text-outline [--outline-stroke:oklch(1_0_0/0.22)]"
+          className="absolute -right-2 -top-4 select-none font-mega text-[6.5rem] leading-none text-white/30 transition-transform duration-700 ease-out group-hover:-translate-x-2 group-hover:scale-110"
         >
           {String(index + 1).padStart(2, "0")}
         </span>
-        <span className="absolute left-5 top-5 z-10 rounded-full bg-secondary px-3.5 py-1 text-[10px] font-bold uppercase tracking-[0.2em] text-secondary-foreground">
+        <span className="absolute left-5 top-5 z-10 -rotate-2 rounded-full border-2 border-white bg-[#101014] px-3.5 py-1 text-[10px] font-black uppercase tracking-[0.2em] text-white shadow-[0_12px_26px_-10px_rgba(0,0,0,0.8)] transition-transform duration-500 group-hover:rotate-0 group-hover:scale-105">
           {project.chip}
         </span>
-        <Visual />
+        <div className="absolute inset-0 transition-transform duration-700 ease-out group-hover:scale-[1.035]">
+          <Visual />
+        </div>
       </div>
 
+      <div
+        aria-hidden
+        className="h-2"
+        style={{
+          backgroundImage: `linear-gradient(90deg, oklch(0.82 0.19 ${project.hue}), oklch(0.62 0.24 ${(project.hue + 55) % 360}))`,
+        }}
+      />
       <div className="p-6 sm:p-8">
         <h3 className="font-mega text-[clamp(1.6rem,2.4vw,2.25rem)] leading-[1.02]">
           {project.title}
         </h3>
-        <p className="mt-2.5 text-[11px] font-semibold uppercase tracking-[0.2em] text-white/50">
+        <p
+          className="mt-2.5 text-[11px] font-black uppercase tracking-[0.2em]"
+          style={{ color: `oklch(0.84 0.17 ${project.hue})` }}
+        >
           {project.tags.join(" · ")}
         </p>
 
@@ -460,10 +499,13 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
             ] as const
           ).map(([label, body]) => (
             <div key={label} className="grid grid-cols-[6.5rem_minmax(0,1fr)] gap-3 sm:grid-cols-[8rem_minmax(0,1fr)]">
-              <dt className="pt-0.5 text-[10px] font-bold uppercase tracking-[0.22em] text-secondary">
+              <dt
+                className="pt-0.5 text-[10px] font-black uppercase tracking-[0.22em]"
+                style={{ color: `oklch(0.84 0.17 ${project.hue})` }}
+              >
                 {label}
               </dt>
-              <dd className="text-sm leading-relaxed text-white/80">{body}</dd>
+              <dd className="text-sm leading-relaxed text-white/90">{body}</dd>
             </div>
           ))}
         </dl>
