@@ -1,22 +1,18 @@
-import raw from "@/assets/avatar-cartoon.svg?raw";
+import heroFigure from "@/assets/hero-figure.webp";
 
-/* The header avatar, inlined so its backdrop can follow the accent colour (an <img> can't read
-   CSS variables). The yellow gradient becomes the accent plus a soft sheen; ids are prefixed. */
-const svg = raw
-  .replace(/id="c"/, 'id="av-c"')
-  .replace(/url\(#c\)/g, "url(#av-c)")
-  .replace(/id="lens"/, 'id="av-lens"')
-  .replace(/url\(#lens\)/g, "url(#av-lens)")
-  .replace(
-    /<linearGradient id="bg"[^]*?<\/linearGradient>/,
-    '<linearGradient id="av-sheen" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".22"/><stop offset=".55" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".1"/></linearGradient>',
-  )
-  .replace(
-    '<rect width="200" height="200" fill="url(#bg)"/>',
-    '<rect width="200" height="200" fill="var(--secondary)"/><rect width="200" height="200" fill="url(#av-sheen)"/>',
-  )
-  .replace(/role="img" aria-label="[^"]*" /, 'aria-hidden="true" width="100%" height="100%" ');
-
+/* Header avatar: same face as the hero illustration — CSS crop of hero-figure.webp
+   (face square at x610-985 of the 1202px-wide original). */
 export function Avatar({ className = "" }: { className?: string }) {
-  return <span className={`block ${className}`} dangerouslySetInnerHTML={{ __html: svg }} />;
+  return (
+    <span className={`relative block overflow-hidden bg-secondary ${className}`}>
+      <img
+        src={heroFigure}
+        alt=""
+        aria-hidden="true"
+        className="absolute left-0 top-0 h-auto max-w-none select-none"
+        style={{ width: "320.5%", transform: "translateX(-50.7%)" }}
+        draggable={false}
+      />
+    </span>
+  );
 }

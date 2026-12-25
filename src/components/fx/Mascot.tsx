@@ -20,7 +20,7 @@ import {
 } from "framer-motion";
 
 /**
- * Travelling mascot: small full-body chibi Bakht floats around the whole
+ * Travelling mascot: small hero figure floats around the whole
  * screen as you scroll. Each section has an anchor spot near its important
  * content; he glides there (spring, transform-only), points/explains with a
  * per-section pose, and a speech bubble appears above him. Alternating
@@ -161,22 +161,28 @@ export function Mascot() {
             animate={reduced || !spot ? undefined : { y: [0, -9, 0], rotate: [0, -2, 0, 2, 0] }}
             transition={{ duration: 3.6, repeat: Infinity, ease: "easeInOut" }}
           >
-            <div className="relative aspect-[380/560] w-full">
+            <div className="relative aspect-[650/698] w-full overflow-hidden">
               <AnimatePresence mode="popLayout" initial={false}>
                 {spot && (
-                  <motion.img
+                  <motion.div
                     key={active}
-                    src={spot.pose}
-                    alt=""
-                    draggable={false}
-                    loading="lazy"
-                    decoding="async"
                     initial={reduced ? { opacity: 0 } : { opacity: 0, y: 14, scale: 0.85, rotate: -6 }}
                     animate={{ opacity: 1, y: 0, scale: 1, rotate: 0 }}
                     exit={reduced ? { opacity: 0 } : { opacity: 0, y: -10, scale: 0.9, rotate: 6 }}
                     transition={{ type: "spring", stiffness: 260, damping: 20 }}
-                    className="absolute inset-0 h-full w-full select-none object-contain drop-shadow-[0_10px_14px_rgba(16,16,20,0.3)]"
-                  />
+                    className="absolute inset-0"
+                  >
+                    {/* exact hero figure, CSS-cropped to the character (x405-1055 of 1202px original) */}
+                    <img
+                      src={spot.pose}
+                      alt=""
+                      draggable={false}
+                      loading="lazy"
+                      decoding="async"
+                      className="absolute left-0 top-0 h-auto max-w-none select-none drop-shadow-[0_10px_14px_rgba(16,16,20,0.3)]"
+                      style={{ width: "184.9%", transform: "translateX(-33.7%)" }}
+                    />
+                  </motion.div>
                 )}
               </AnimatePresence>
             </div>

@@ -137,17 +137,17 @@ export function Hero() {
         {/* copy column */}
         <div className="relative z-10 min-w-0">
           <Fade play={play} delay={0.05}>
-            {/* name masthead: solid + outline display type, letterspaced surname */}
+            {/* compact premium name lockup: full name together, small */}
             <div aria-label="Bakht Ali Niazi" className="select-none">
-              <p aria-hidden className="font-mega leading-[0.9] text-[clamp(2.1rem,5.2vw,3.6rem)] tracking-[0.01em] text-foreground">
-                BAKHT{" "}
-                <span className="text-transparent [-webkit-text-stroke:2px_var(--foreground)]">ALI</span>
-                <span className="ml-2 inline-block size-[0.16em] bg-secondary align-baseline" />
-              </p>
-              <p aria-hidden className="mt-2 flex items-center gap-3 text-[11px] font-black uppercase text-foreground/80">
-                <span className="h-[2px] w-10 bg-secondary" />
-                <span className="tracking-[0.62em]">Niazi</span>
-                <span className="tracking-[0.3em] text-foreground/50">Est. 2023 · Pakistan</span>
+              <p aria-hidden className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-[15px] font-black uppercase tracking-[0.22em] text-foreground md:text-base">
+                <span className="inline-block size-[7px] shrink-0 bg-secondary" />
+                <span>
+                  Bakht Ali <span className="text-foreground/55">Niazi</span>
+                </span>
+                <span className="h-px w-10 bg-foreground/25" />
+                <span className="text-[10px] font-bold tracking-[0.28em] text-foreground/45">
+                  Est. 2023 · Pakistan
+                </span>
               </p>
             </div>
           </Fade>
