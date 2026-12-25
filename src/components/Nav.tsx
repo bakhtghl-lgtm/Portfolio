@@ -21,7 +21,6 @@ const links = [
   { id: "skills", label: "Skills" },
   { id: "resume", label: "Resume" },
   { id: "portfolio", label: "Work" },
-  { id: "testimonial", label: "Clients" },
   { id: "contact", label: "Contact" },
 ];
 

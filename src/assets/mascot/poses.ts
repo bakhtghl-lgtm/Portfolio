@@ -10,6 +10,5 @@ export const poseServices = poseExplain;
 export const poseSkills = posePointImg;
 export const poseResume = poseExplain;
 export const posePortfolio = posePointImg;
-export const poseTestimonial = poseWave;
 export const poseContact = poseCall;
 export const posePoint = posePointImg;

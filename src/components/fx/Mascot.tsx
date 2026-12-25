@@ -5,7 +5,6 @@ import {
   poseSkills,
   poseResume,
   posePortfolio,
-  poseTestimonial,
   poseContact,
 } from "@/assets/mascot/poses";
 import {
@@ -44,7 +43,6 @@ const SPOTS: Record<string, Spot> = {
   skills:    { text: "My toolkit. GoHighLevel is just one tool.", pose: poseSkills, side: "right", x: 0.925, y: 0.46 },
   resume:    { text: "Agencies and direct clients, since 2023.", pose: poseResume, side: "left", x: 0.075, y: 0.5 },
   portfolio: { text: "Real builds, client names hidden.", pose: posePortfolio, side: "right", x: 0.925, y: 0.4 },
-  testimonial:{ text: "Don't take my word for it.", pose: poseTestimonial, side: "left", x: 0.075, y: 0.48 },
   contact:   { text: "Tell me what's breaking. Let's fix it.", pose: poseContact, side: "right", x: 0.925, y: 0.34 },
 };
 const ORDER = Object.keys(SPOTS);
