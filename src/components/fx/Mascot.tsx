@@ -1,5 +1,14 @@
 import { useEffect, useState } from "react";
 import {
+  poseAbout,
+  poseServices,
+  poseSkills,
+  poseResume,
+  posePortfolio,
+  poseTestimonial,
+  poseContact,
+} from "@/assets/mascot/poses";
+import {
   AnimatePresence,
   motion,
   useReducedMotion,
@@ -8,7 +17,6 @@ import {
   useTransform,
   useVelocity,
 } from "framer-motion";
-import mascot from "@/assets/hero-figure.webp";
 
 /**
  * Companion mascot: Bakht's hero character follows the visitor down the page,
@@ -17,14 +25,14 @@ import mascot from "@/assets/hero-figure.webp";
  * Hidden while the hero (with the full-size figure) is on screen.
  */
 
-const LINES: Record<string, { text: string; rotate: number; scale: number }> = {
-  about: { text: "That's me. Systems over tools.", rotate: -2, scale: 1 },
-  services: { text: "Pick a bottleneck, I build the fix.", rotate: 2, scale: 1.03 },
-  skills: { text: "My toolkit. GoHighLevel is just one tool.", rotate: -3, scale: 1 },
-  resume: { text: "Agencies and direct clients, since 2023.", rotate: 1.5, scale: 1.02 },
-  portfolio: { text: "Real builds, client names hidden.", rotate: -2, scale: 1.05 },
-  testimonial: { text: "Don't take my word for it.", rotate: 2.5, scale: 1 },
-  contact: { text: "Tell me what's breaking. Let's fix it.", rotate: -1.5, scale: 1.06 },
+const LINES: Record<string, { text: string; rotate: number; scale: number; pose: string }> = {
+  about: { text: "That's me. Systems over tools.", rotate: -2, scale: 1, pose: poseAbout },
+  services: { text: "Pick a bottleneck, I build the fix.", rotate: 2, scale: 1.03, pose: poseServices },
+  skills: { text: "My toolkit. GoHighLevel is just one tool.", rotate: -3, scale: 1, pose: poseSkills },
+  resume: { text: "Agencies and direct clients, since 2023.", rotate: 1.5, scale: 1.02, pose: poseResume },
+  portfolio: { text: "Real builds, client names hidden.", rotate: -2, scale: 1.05, pose: posePortfolio },
+  testimonial: { text: "Don't take my word for it.", rotate: 2.5, scale: 1, pose: poseTestimonial },
+  contact: { text: "Tell me what's breaking. Let's fix it.", rotate: -1.5, scale: 1.06, pose: poseContact },
 };
 
 export function Mascot() {
@@ -38,6 +46,7 @@ export function Mascot() {
   const drift = useTransform(smoothVelocity, [-1600, 0, 1600], reduced ? [0, 0, 0] : [10, 0, -10]);
 
   useEffect(() => {
+    Object.values(LINES).forEach(({ pose }) => { const i = new Image(); i.src = pose; });
     const sections = Object.keys(LINES)
       .map((id) => document.getElementById(id))
       .filter((el): el is HTMLElement => el !== null);
@@ -76,7 +85,7 @@ export function Mascot() {
       }
       transition={{ type: "spring", stiffness: 160, damping: 20 }}
     >
-      <div className="relative w-[68px] sm:w-[118px]">
+      <div className="relative w-[84px] sm:w-[142px]">
         {/* soft glow behind the figure */}
         <motion.div
           className="absolute inset-x-0 bottom-0 top-6 rounded-full bg-secondary/35 blur-2xl"
@@ -125,18 +134,27 @@ export function Mascot() {
             }
             transition={{ duration: 3.8, repeat: Infinity, ease: "easeInOut" }}
           >
-            {/* CSS crop of the hero figure: head and torso only */}
+            {/* per-section generated pose, smooth crossfade + pop */}
             <motion.div
-              className="relative aspect-[475/560] w-full overflow-hidden"
+              className="relative aspect-[512/560] w-full"
               animate={{ scale: line?.scale ?? 1 }}
               transition={{ type: "spring", stiffness: 180, damping: 16 }}
             >
-              <img
-                src={mascot}
-                alt=""
-                draggable={false}
-                className="absolute left-[-91%] top-0 w-[204%] max-w-none select-none"
-              />
+              <AnimatePresence mode="popLayout" initial={false}>
+                {line && (
+                  <motion.img
+                    key={active}
+                    src={line.pose}
+                    alt=""
+                    draggable={false}
+                    initial={reduced ? { opacity: 0 } : { opacity: 0, y: 16, scale: 0.88, rotate: line.rotate * 2 }}
+                    animate={{ opacity: 1, y: 0, scale: 1, rotate: 0 }}
+                    exit={reduced ? { opacity: 0 } : { opacity: 0, y: -12, scale: 0.92, rotate: -line.rotate * 2 }}
+                    transition={{ type: "spring", stiffness: 260, damping: 20 }}
+                    className="absolute inset-0 h-full w-full select-none object-contain drop-shadow-[0_10px_16px_rgba(16,16,20,0.28)]"
+                  />
+                )}
+              </AnimatePresence>
             </motion.div>
           </motion.div>
         </motion.div>
