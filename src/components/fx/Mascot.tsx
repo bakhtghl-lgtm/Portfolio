@@ -28,7 +28,7 @@ import {
  */
 
 type Spot = {
-  text: string;
+  lines: [string, string];
   pose: string;
   side: "left" | "right";
   /** anchor as fraction of viewport width/height (desktop) */
@@ -38,12 +38,12 @@ type Spot = {
 };
 
 const SPOTS: Record<string, Spot> = {
-  about:     { text: "That's me. Systems over tools.", pose: poseAbout, side: "right", x: 0.925, y: 0.52 },
-  services:  { text: "Pick a bottleneck, I build the fix.", pose: poseServices, side: "left", x: 0.075, y: 0.42 },
-  skills:    { text: "My toolkit. GoHighLevel is just one tool.", pose: poseSkills, side: "right", x: 0.925, y: 0.46 },
-  resume:    { text: "Agencies and direct clients, since 2023.", pose: poseResume, side: "left", x: 0.075, y: 0.5 },
-  portfolio: { text: "Real builds, client names hidden.", pose: posePortfolio, side: "right", x: 0.925, y: 0.4 },
-  contact:   { text: "Tell me what's breaking. Let's fix it.", pose: poseContact, side: "right", x: 0.925, y: 0.34 },
+  about:     { lines: ["That's me.", "Systems over tools."], pose: poseAbout, side: "right", x: 0.925, y: 0.52 },
+  services:  { lines: ["Pick a bottleneck,", "I build the fix."], pose: poseServices, side: "left", x: 0.075, y: 0.42 },
+  skills:    { lines: ["My toolkit.", "GoHighLevel is just one tool."], pose: poseSkills, side: "right", x: 0.925, y: 0.46 },
+  resume:    { lines: ["Agencies and direct clients,", "since 2023."], pose: poseResume, side: "left", x: 0.075, y: 0.5 },
+  portfolio: { lines: ["Real builds,", "client names hidden."], pose: posePortfolio, side: "right", x: 0.925, y: 0.4 },
+  contact:   { lines: ["Tell me what's breaking.", "Let's fix it."], pose: poseContact, side: "right", x: 0.925, y: 0.34 },
 };
 const ORDER = Object.keys(SPOTS);
 
@@ -142,7 +142,9 @@ export function Mascot() {
                 spot.side === "left" ? "left-0 rounded-bl-md" : "right-0 rounded-br-md"
               }`}
             >
-              {spot.text}
+              {spot.lines.map((line) => (
+                <span key={line} className="block">{line}</span>
+              ))}
             </motion.div>
           )}
         </AnimatePresence>
