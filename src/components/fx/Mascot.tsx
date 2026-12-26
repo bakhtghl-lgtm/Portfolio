@@ -6,6 +6,7 @@ import {
   poseResume,
   posePortfolio,
   poseContact,
+  poseSeated,
 } from "@/assets/mascot/poses";
 import {
   AnimatePresence,
@@ -49,6 +50,7 @@ const ORDER = Object.keys(SPOTS);
 
 export function Mascot() {
   const [active, setActive] = useState<string | null>(null);
+  const [home, setHome] = useState(true);
   const reduced = useReducedMotion();
   const raf = useRef(0);
 
@@ -70,18 +72,32 @@ export function Mascot() {
       const vh = window.innerHeight;
       const mobile = vw < 640;
       const size = mobile ? 76 : 120;
-      if (window.scrollY < vh * 0.55) { setActive(null); return; }
+      if (window.scrollY < vh * 0.55) {
+        setActive(null); setHome(true);
+        const el = document.getElementById("mascot-home");
+        if (el) {
+          const r = el.getBoundingClientRect();
+          // seated in the header circle: hips at circle bottom, head above, legs dangling below
+          const w = 56, h = w * (1280 / 700);
+          const px = r.left + r.width / 2 - w / 2;
+          const py = r.bottom - h * 0.47;
+          if (reduced) { tx.jump(px); ty.jump(py); } else { tx.set(px); ty.set(py); }
+        }
+        return;
+      }
+      setHome(false);
       const mid = window.scrollY + vh / 2;
       let current: string | null = null;
       let progress = 0;
       for (const id of ORDER) {
         const el = document.getElementById(id);
         if (!el) continue;
-        const top = el.offsetTop;
-        const bottom = top + el.offsetHeight;
+        const rect = el.getBoundingClientRect();
+        const top = rect.top + window.scrollY;
+        const bottom = top + rect.height;
         if (mid >= top && mid < bottom) {
           current = id;
-          progress = Math.min(1, Math.max(0, (mid - top) / el.offsetHeight));
+          progress = Math.min(1, Math.max(0, (mid - top) / rect.height));
           break;
         }
         if (mid >= bottom) { current = id; progress = 1; }
@@ -104,10 +120,21 @@ export function Mascot() {
     const queue = () => { if (!raf.current) raf.current = requestAnimationFrame(place); };
     place();
     window.addEventListener("scroll", queue, { passive: true });
+    document.addEventListener("scroll", queue, { passive: true });
+    window.addEventListener("touchmove", queue, { passive: true });
     window.addEventListener("resize", queue);
+    window.visualViewport?.addEventListener("scroll", queue);
+    window.visualViewport?.addEventListener("resize", queue);
+    const io = new IntersectionObserver(() => queue(), { rootMargin: "-45% 0px -45% 0px" });
+    ORDER.forEach((id) => { const el = document.getElementById(id); if (el) io.observe(el); });
     return () => {
       window.removeEventListener("scroll", queue);
+      document.removeEventListener("scroll", queue);
+      window.removeEventListener("touchmove", queue);
       window.removeEventListener("resize", queue);
+      window.visualViewport?.removeEventListener("scroll", queue);
+      window.visualViewport?.removeEventListener("resize", queue);
+      io.disconnect();
       if (raf.current) cancelAnimationFrame(raf.current);
     };
   }, [reduced, tx, ty]);
@@ -122,17 +149,19 @@ export function Mascot() {
   return (
     <motion.div
       aria-hidden
-      className="pointer-events-none fixed left-0 top-0 z-40 will-change-transform"
+      className="pointer-events-none fixed left-0 top-0 z-[55] will-change-transform"
       style={{ x, y }}
       initial={false}
-      animate={{ opacity: spot ? 1 : 0, scale: spot ? 1 : 0.7 }}
+      animate={{ opacity: spot || home ? 1 : 0, scale: 1 }}
       transition={{ type: "spring", stiffness: 160, damping: 20 }}
     >
-      <div className="relative w-[76px] sm:w-[120px]">
+      <div className="relative transition-[width] duration-700 ease-out" style={{ width: home ? 56 : undefined }} >
+        <div className={home ? "" : "w-[76px] sm:w-[120px]"}>
         {/* speech bubble above */}
         <AnimatePresence mode="wait">
           {spot && (
             <motion.div
+              data-mascot-bubble
               key={active}
               initial={{ opacity: 0, y: 10, scale: 0.85, rotate: -3 }}
               animate={{ opacity: 1, y: 0, scale: 1, rotate: 0 }}
@@ -150,16 +179,16 @@ export function Mascot() {
         </AnimatePresence>
 
         {/* figure: velocity tilt + float bob + per-section full-body pose */}
-        <motion.div style={{ rotate: tilt }}>
+        <motion.div style={{ rotate: tilt }} animate={home && !reduced ? { rotate: [0, 1.6, 0, -1.6, 0] } : undefined} transition={{ duration: 4.5, repeat: Infinity, ease: "easeInOut" }}>
           <motion.div
-            animate={reduced || !spot ? undefined : { y: [0, -7, 0] }}
+            animate={reduced || !spot || home ? undefined : { y: [0, -7, 0] }}
             transition={{ duration: 3.6, repeat: Infinity, ease: "easeInOut" }}
           >
             <div className="relative aspect-[3/5] w-full overflow-hidden">
               <AnimatePresence mode="popLayout" initial={false}>
-                {spot && (
+                {(spot || home) && (
                   <motion.div
-                    key={active}
+                    key={home ? "home" : active}
                     initial={reduced ? { opacity: 0 } : { opacity: 0, y: 10, scale: 0.94 }}
                     animate={{ opacity: 1, y: 0, scale: 1, rotate: 0 }}
                     exit={reduced ? { opacity: 0 } : { opacity: 0, y: -8, scale: 0.96 }}
@@ -168,7 +197,7 @@ export function Mascot() {
                   >
                     {/* new full-body figure, same face as hero, transparent cutout */}
                     <img
-                      src={spot.pose}
+                      src={home ? poseSeated : spot!.pose}
                       alt=""
                       draggable={false}
                       loading="lazy"
@@ -181,6 +210,7 @@ export function Mascot() {
             </div>
           </motion.div>
         </motion.div>
+        </div>
       </div>
     </motion.div>
   );

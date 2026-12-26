@@ -3,7 +3,6 @@ import { useEffect, useState } from "react";
 import { lockScroll, scrollToId } from "./fx/SmoothScroll";
 import { Magnetic } from "./fx/Magnetic";
 import { ThemeCord } from "./fx/ThemeCord";
-import { Avatar } from "./Avatar";
 import { AccentPicker, AccentSwatches } from "./fx/AccentPicker";
 import {
   FacebookIcon,
@@ -87,8 +86,11 @@ export function Nav() {
             aria-label="Bakht Ali — back to top"
             className={`group flex min-w-0 items-center gap-2 font-display text-base sm:text-lg font-bold tracking-tight transition-colors duration-500 ${open ? "text-secondary-foreground" : "text-foreground"}`}
           >
-            <Avatar
-              className={`size-9 shrink-0 rounded-full overflow-hidden ring-2 ring-offset-0 transition-transform duration-500 group-hover:scale-110 ${
+            {/* home circle: the floating figure sits in here at the top, legs dangling out */}
+            <span
+              id="mascot-home"
+              aria-hidden
+              className={`block size-9 shrink-0 rounded-full bg-secondary ring-2 ring-offset-0 ${
                 open ? "ring-secondary-foreground" : "ring-foreground"
               }`}
             />
