@@ -121,7 +121,7 @@ export function Contact() {
 
   return (
     <section id="contact" className="relative overflow-x-clip px-4 md:px-10 py-24 md:py-40">
-      <Eyebrow index="07" label="Contact" />
+      <Eyebrow index="06" label="Contact" />
 
       <motion.div ref={ctaRef} style={{ scale: ctaScale }} className="mt-10 origin-center">
         {/* YOURS NEXT. = 4.49em + marker padding: sized to the gutters so neither line clips */}
@@ -153,7 +153,7 @@ export function Contact() {
         <div className="space-y-4">
           <p className="max-w-xl text-lg text-muted-foreground">
             Tell me where leads slip through the cracks. I&apos;ll map the system that catches them,
-            whether you need one funnel or a full GHL build.
+            whether you need one AI agent or a full revenue system.
           </p>
           <a
             href={hireMeHref}

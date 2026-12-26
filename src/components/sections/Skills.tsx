@@ -4,15 +4,24 @@ import { Eyebrow, MaskText } from "../fx/Reveal";
 import { useInertialScroll } from "../fx/useInertialScroll";
 
 const skills = [
-  { name: "GoHighLevel", value: 98 },
-  { name: "Automations", value: 97 },
-  { name: "Funnels", value: 96 },
-  { name: "Zapier", value: 95 },
-  { name: "Make", value: 94 },
+  { name: "CloseBot", value: 98 },
+  { name: "Muse", value: 97 },
+  { name: "Grok", value: 96 },
+  { name: "Claude Code", value: 95 },
+  { name: "GoHighLevel", value: 94 },
   { name: "HubSpot", value: 93 },
   { name: "Zoho CRM", value: 92 },
-  { name: "Closebot", value: 91 },
-  { name: "Claude Code", value: 90 },
+  { name: "n8n", value: 91 },
+  { name: "Make", value: 90 },
+  { name: "Zapier", value: 89 },
+  { name: "Cloudflare", value: 88 },
+];
+
+const alsoInStack = [
+  { label: "AI assistants", tools: ["Claude", "Codex"] },
+  { label: "Integrations & payments", tools: ["Twilio", "Stripe", "Apollo", "Instantly"] },
+  { label: "Workspace", tools: ["Google Sheets", "Google Calendar"] },
+  { label: "Plumbing", tools: ["Webhooks", "REST APIs"] },
 ];
 
 function Percent({ to, play }: { to: number; play: boolean }) {
@@ -45,7 +54,7 @@ function SkillRow({ name, value, i }: { name: string; value: number; i: number }
       {/* number | name | bar | %  — the bar drops to its own row on phones */}
       <div className="relative grid grid-cols-[2rem_minmax(0,1fr)_auto] md:grid-cols-[2.5rem_minmax(0,1fr)_minmax(0,28%)_auto] items-center gap-x-4 md:gap-x-8 gap-y-3 py-5 md:py-7 px-2 transition-colors duration-500 group-hover:text-secondary-foreground">
         <span className="text-xs font-bold tracking-widest text-muted-foreground group-hover:text-secondary-foreground/70">
-          0{i + 1}
+          {String(i + 1).padStart(2, "0")}
         </span>
         <h3 className="min-w-0 font-mega text-[clamp(1.75rem,7.5vw,4.5rem)] leading-[1] transition-transform duration-500 group-hover:translate-x-4">
           {name}
@@ -95,12 +104,31 @@ export function Skills() {
           <MaskText lines={["My", <span className="hl">Toolkit</span>]} />
         </h2>
         <p className="mb-14 max-w-xl text-lg text-muted-foreground">
-          GoHighLevel at the core, wired into the tools your team already uses. One stack, no duct
-          tape.
+          AI agents at the front, automation in the middle, clean data underneath. One system, no
+          duct tape.
         </p>
         <div className="border-b border-border">
           {skills.map((s, i) => (
             <SkillRow key={s.name} {...s} i={i} />
+          ))}
+        </div>
+        <div className="mt-10 flex flex-col gap-6 md:flex-row md:flex-wrap md:gap-x-14">
+          {alsoInStack.map((group) => (
+            <div key={group.label}>
+              <p className="mb-3 text-xs font-bold tracking-widest text-muted-foreground uppercase">
+                {group.label}
+              </p>
+              <ul className="flex flex-wrap gap-2">
+                {group.tools.map((tool) => (
+                  <li
+                    key={tool}
+                    className="rounded-full border border-border px-4 py-1.5 text-sm font-semibold"
+                  >
+                    {tool}
+                  </li>
+                ))}
+              </ul>
+            </div>
           ))}
         </div>
       </div>

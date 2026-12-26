@@ -42,26 +42,26 @@ function Counter({ to, suffix = "+" }: { to: number; suffix?: string }) {
 }
 
 const stats = [
-  { to: 3, label: "Years in GoHighLevel" },
+  { to: 3, label: "Years building systems" },
   { to: 350, label: "Funnels built and launched" },
   { to: 200, label: "CRM systems set up" },
   { to: 800, label: "Automations built from scratch" },
 ];
 
 const band = [
-  "GoHighLevel",
-  "Funnels",
+  "AI Agents",
+  "Voice AI",
   "Automations",
   "CRM Systems",
-  "SaaS Builds",
-  "Zapier",
+  "Integrations",
+  "n8n",
   "Make",
   "HubSpot",
 ];
 
-function Band({ reverse = false }: { reverse?: boolean }) {
+function Band() {
   return (
-    <VelocityMarquee baseVelocity={reverse ? -2 : 2}>
+    <VelocityMarquee baseVelocity={1.4}>
       {band.map((b) => (
         <span key={b} className="flex items-center gap-8 pr-8 font-mega text-5xl md:text-7xl">
           {b}
@@ -98,16 +98,10 @@ export function About() {
 
   return (
     <>
-      {/* crossing marquee bands */}
-      {/* rotated bands are wider than the viewport: clip them here, not on <body>.
-          The gap equals their combined tilt across the width (tan 3° + tan 2° ≈ 0.087 / 2), so the
-          bands converge at the left edge without ever covering each other's text. */}
-      <div className="relative z-10 overflow-x-clip py-16 md:py-24">
-        <div className="-rotate-3 bg-secondary text-secondary-foreground py-4 md:py-5 shadow-glow">
+      {/* one clean marquee band under the hero (was three stacked moving lines) */}
+      <div className="relative z-10 overflow-x-clip pt-14 md:pt-20">
+        <div className="border-y-2 border-foreground bg-secondary text-secondary-foreground py-5 md:py-6 shadow-glow">
           <Band />
-        </div>
-        <div className="rotate-2 mt-[calc(4.4vw+0.25rem)] bg-foreground text-background py-4 md:py-5 opacity-95">
-          <Band reverse />
         </div>
       </div>
 
@@ -129,10 +123,10 @@ export function About() {
               className="mt-12 max-w-2xl text-muted-foreground text-lg leading-relaxed"
             >
               I&apos;m Bakht Ali Niazi. Since 2023 I&apos;ve launched 350+ funnels, set up 200+ CRM
-              systems and built 800+ automations from scratch, from quick two-step follow-ups to
-              complete lead-to-close systems. Two white-label agencies, Markelop (Mexico) and
-              Convertio, trusted me as their senior GHL expert. Today I hold the same seat at VA Hub
-              Pro, and I still work directly with my own freelance clients.
+              systems and built 800+ automations, from quick two-step follow-ups to complete
+              lead-to-close systems. Multiple white-label agencies trusted me as their senior systems
+              builder. Today I hold the same seat at VA Hub Pro, and I still work directly with my
+              own clients.
             </motion.p>
             <motion.p
               initial={{ opacity: 0, y: 30 }}
@@ -141,10 +135,12 @@ export function About() {
               transition={{ duration: 0.9, delay: 0.1 }}
               className="mt-5 max-w-2xl text-muted-foreground text-lg leading-relaxed"
             >
-              Real estate, insurance, home services, education, travel: I&apos;ve built GHL SaaS
-              systems for all of them. Three years in design and two in Amazon e-commerce taught me
-              two rules I still build by: a funnel has to look the part, and every system has to
-              answer to revenue.
+              Today the work looks different. Clients don&apos;t ask for a CRM expert. They ask why
+              calls go unanswered, why leads wait hours for a reply, and why their database sits
+              dead. I build the AI voice and chat agents, qualification flows, integrations and
+              reporting that fix those problems, on GoHighLevel, HubSpot, Zoho, or custom code,
+              whichever fits. Real estate, insurance, home services, education, travel, healthcare:
+              the vertical changes, the rule doesn&apos;t. Every system has to answer to revenue.
             </motion.p>
 
             <div className="mt-16 grid grid-cols-2 gap-x-6 gap-y-10 border-t border-border pt-10">
@@ -185,9 +181,9 @@ export function About() {
               transition={{ type: "spring", stiffness: 120, damping: 12, delay: 0.3 }}
               className="absolute -left-6 -bottom-6 grid size-28 place-items-center rounded-full bg-foreground text-background text-center font-display text-xs font-bold uppercase leading-tight tracking-wider"
             >
-              GHL
+              AI
               <br />
-              Expert
+              Builder
               <br />
               Since '23
             </motion.div>

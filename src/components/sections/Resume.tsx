@@ -13,19 +13,19 @@ const timeline: { period: string; items: TimelineItem[] }[] = [
     period: "2025 — Present",
     items: [
       {
-        title: "Senior GoHighLevel Expert",
+        title: "AI Systems and Automation Builder",
         org: "VA Hub Pro · Remote",
         points: [
-          "Lead GoHighLevel builds for the agency's clients: funnels, automations, CRM setup and SaaS snapshots.",
+          "Lead AI and automation builds for the agency's clients: agents, funnels, CRM systems and SaaS snapshots.",
           "Turn client briefs into working systems and own them from first call to go-live.",
         ],
       },
       {
-        title: "Freelance GoHighLevel Consultant",
+        title: "Freelance AI Automation Consultant",
         org: "Direct clients · Since 2023",
         points: [
-          "A long roster of freelance clients across real estate, insurance, home services, education and travel.",
-          "End-to-end GHL SaaS systems: snapshots, onboarding flows, automations and reporting.",
+          "A long roster of freelance clients across real estate, insurance, home services and travel.",
+          "End-to-end AI and CRM systems: agents, snapshots, onboarding flows, automations and reporting.",
         ],
       },
     ],
@@ -34,11 +34,12 @@ const timeline: { period: string; items: TimelineItem[] }[] = [
     period: "2023 — 2025",
     items: [
       {
-        title: "Senior GoHighLevel Expert",
-        org: "Markelop (Mexico) & Convertio · White-label agencies",
+        title: "AI Systems and Automation Builder",
+        org: "Multiple white-label agencies · Direct freelance clients",
         points: [
-          "The go-to GHL builder behind two white-label agencies, delivering under their brands.",
-          "Shipped funnels, pipelines and automation systems for their clients, from quick fixes to full builds.",
+          "The go-to systems builder behind multiple white-label agencies, delivering AI agents, funnels, pipelines and automation systems under their brands.",
+          "Alongside the agency work, a long roster of direct freelance clients across real estate, insurance, home services and travel, each with a different bottleneck to fix.",
+          "Shipped everything from quick fixes to full lead-to-close builds: qualification flows, follow-up systems, CRM setups and reporting.",
         ],
       },
     ],
@@ -68,18 +69,6 @@ const timeline: { period: string; items: TimelineItem[] }[] = [
       },
     ],
   },
-  {
-    period: "Education",
-    items: [
-      {
-        title: "Bachelor's in Computer Science",
-        org: "Multan University of Science and Technology",
-        points: [
-          "A foundation in problem-solving and systems thinking: the logic behind every workflow I build.",
-        ],
-      },
-    ],
-  },
 ];
 
 export function Resume() {
@@ -94,10 +83,10 @@ export function Resume() {
           <Eyebrow index="04" label="Resume" />
           {/* EXPERIENCE = 4.18em: sized to the column so it never clips */}
           <h2 className="mt-8 font-mega text-[clamp(2.5rem,calc((100vw-2rem)/4.6),9rem)] md:text-[min(10vw,9rem)] lg:text-[min(6.4vw,8rem)]">
-            <MaskText lines={["Education", "&", <span className="hl">Experience</span>]} />
+            <MaskText lines={["Work", <span className="hl">Experience</span>]} />
           </h2>
           <p className="mt-6 max-w-sm text-muted-foreground">
-            Design, then e-commerce, then GoHighLevel. Eight years of learning what actually makes a
+            Design, then e-commerce, then AI systems. Eight years of learning what actually makes a
             business grow.
           </p>
         </div>

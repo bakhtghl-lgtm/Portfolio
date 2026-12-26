@@ -16,9 +16,11 @@ import { useMedia } from "./useMedia";
  * Light/dark as a pull-cord lamp: a loose cord hangs from the top of the screen with a bulb on the
  * end. The bulb is lit in light mode and off in dark mode. Pull the bulb down (drag, or just tap
  * it) and the cord stretches, snaps back and the theme flips. The cord is a small Verlet rope:
- * gravity keeps it hanging, page scrolling jostles it, and it swings and settles like a real
- * cord. The simulation only runs while something moves; at rest it costs nothing.
- * With reduced motion the cord never moves on its own (no drop-in, no sway on scroll), but the
+ * gravity keeps it hanging, and it swings and settles like a real cord after a pull. Scrolling
+ * deliberately does not jostle it: displacing rope nodes per scroll frame fed the Verlet
+ * integrator phantom velocity, so the bulb jumped/bounced on every scroll.
+ * The simulation only runs while something moves; at rest it costs nothing.
+ * With reduced motion the cord never moves on its own (no drop-in), but the
  * visitor's own pull or tap still plays out: that motion is theirs, not ours.
  */
 
@@ -101,7 +103,6 @@ export function ThemeCord({ visible = true }: { visible?: boolean }) {
     last: 0,
     raf: 0,
     still: 0,
-    scrollY: 0,
   });
 
   useEffect(() => {
@@ -138,20 +139,10 @@ export function ThemeCord({ visible = true }: { visible?: boolean }) {
       const x = AX + (hangStraight ? 0 : i * 0.9);
       return { x, y, px: x, py: y };
     });
-    s.scrollY = window.scrollY;
     draw();
     if (!reduce && intro) wake();
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [rest, reduce, intro]);
-
-  // page scrolling jostles the cord
-  useEffect(() => {
-    if (reduce) return;
-    const onScroll = () => wake();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [reduce]);
 
   useEffect(() => () => cancelAnimationFrame(sim.current.raf), []);
 
@@ -174,19 +165,6 @@ export function ThemeCord({ visible = true }: { visible?: boolean }) {
     s.raf = 0;
     const dt = Math.min(0.05, (now - s.last) / 1000);
     s.last = now;
-
-    // the page moved under a cord that hangs from the screen: the cord lags and sways
-    const sy = window.scrollY;
-    const d = Math.max(-70, Math.min(70, sy - s.scrollY));
-    s.scrollY = sy;
-    if (d !== 0 && !reduce) {
-      const dir = d > 0 ? 1 : -1;
-      for (let i = 1; i < POINTS; i++) {
-        const f = i / (POINTS - 1);
-        s.pts[i].y -= d * 0.12 * f;
-        s.pts[i].x += Math.abs(d) * 0.02 * f * dir;
-      }
-    }
 
     if (s.tug) {
       const tg = s.tug;

@@ -6,7 +6,7 @@ const plans = [
   {
     name: "Starter",
     price: 49,
-    tagline: "Have an existing GHL setup that needs polish?",
+    tagline: "Have an existing system that needs polish?",
     perks: [
       "Funnel audit & optimization",
       "Up to 2 automation workflows",
@@ -21,9 +21,9 @@ const plans = [
   {
     name: "Premium",
     price: 99,
-    tagline: "Full GoHighLevel build from scratch — leave it to me",
+    tagline: "Full system build from scratch, leave it to me",
     perks: [
-      "Complete GHL account setup",
+      "Complete CRM and AI system setup",
       "Unlimited high-converting funnels",
       "Advanced automations & triggers",
       "Multi-channel campaigns (Email + SMS)",

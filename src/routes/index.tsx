@@ -6,13 +6,13 @@ import { SmoothScroll } from "@/components/fx/SmoothScroll";
 import { Cursor } from "@/components/fx/Cursor";
 import { Preloader } from "@/components/fx/Preloader";
 import { Sway } from "@/components/fx/Sway";
+import { Mascot } from "@/components/fx/Mascot";
 import { Hero } from "@/components/sections/Hero";
 import { About } from "@/components/sections/About";
 import { Resume } from "@/components/sections/Resume";
 import { Services } from "@/components/sections/Services";
 import { Skills } from "@/components/sections/Skills";
 import { Portfolio } from "@/components/sections/Portfolio";
-import { Testimonial } from "@/components/sections/Testimonial";
 import { Contact } from "@/components/sections/Contact";
 
 export const Route = createFileRoute("/")({
@@ -26,6 +26,7 @@ function Index() {
       <Preloader />
       <Cursor />
       <Nav />
+      <Mascot />
       <Sway>
         <main>
           <Hero />
@@ -34,7 +35,6 @@ function Index() {
           <Skills />
           <Resume />
           <Portfolio />
-          <Testimonial />
           <Contact />
         </main>
         <Footer />

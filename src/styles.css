@@ -90,6 +90,41 @@
     transform: translate(0, 0);
   }
 }
+
+/* project card life: gentle loops, compositor-only transforms/opacity */
+@keyframes proj-bob { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
+@keyframes proj-dash { to { stroke-dashoffset: -20; } }
+@keyframes proj-flow { to { background-position-x: 28px; } }
+@keyframes proj-pulse-ring { 0% { box-shadow: 0 0 0 0 rgba(255,255,255,0.55); } 70% { box-shadow: 0 0 0 14px rgba(255,255,255,0); } 100% { box-shadow: 0 0 0 0 rgba(255,255,255,0); } }
+@keyframes proj-typing { 0%,60%,100% { transform: translateY(0); opacity: .45; } 30% { transform: translateY(-4px); opacity: 1; } }
+@keyframes proj-pan { from { background-position: 0% 0%; } to { background-position: 100% 100%; } }
+@keyframes proj-pop { 0%,100% { transform: scale(1); } 50% { transform: scale(1.14); } }
+.proj-bob { animation: proj-bob 3.6s ease-in-out infinite; }
+.proj-dash { animation: proj-dash 1.1s linear infinite; }
+.proj-flow { background-image: repeating-linear-gradient(90deg, #101014 0 9px, rgba(255,255,255,.95) 9px 14px); background-size: 28px 100%; animation: proj-flow .7s linear infinite; }
+.proj-ring { animation: proj-pulse-ring 2.4s ease-out infinite; }
+.proj-dot { animation: proj-typing 1.2s ease-in-out infinite; }
+.proj-pan { background-size: 140% 140%; animation: proj-pan 16s ease-in-out infinite alternate; }
+.proj-pop { animation: proj-pop 2.8s ease-in-out infinite; }
+@keyframes proj-float { 0%,100% { transform: translate(0,0); } 33% { transform: translate(6px,-12px); } 66% { transform: translate(-5px,-5px); } }
+@keyframes proj-spin-slow { to { transform: rotate(360deg); } }
+@keyframes proj-wave { 0%,100% { transform: scale(1); } 50% { transform: scale(1.09); } }
+@keyframes proj-shimmer { from { background-position: 180% 0; } to { background-position: -80% 0; } }
+@keyframes proj-bar { from { background-position: 0% 0; } to { background-position: 200% 0; } }
+@keyframes proj-sway { 0%,100% { transform: rotate(-2deg); } 50% { transform: rotate(2deg); } }
+.proj-float { animation: proj-float 7s ease-in-out infinite; }
+.proj-spin-slow { animation: proj-spin-slow 26s linear infinite; }
+.proj-wave { animation: proj-wave 3.2s ease-in-out infinite; }
+.proj-shimmer { background-image: linear-gradient(100deg, transparent 30%, rgba(255,255,255,.45) 50%, transparent 70%); background-size: 220% 100%; animation: proj-shimmer 2.6s ease-in-out infinite; }
+.proj-bar { background-size: 200% 100%; animation: proj-bar 5s linear infinite; }
+.proj-sway { animation: proj-sway 5s ease-in-out infinite; }
+/* pause looping card animations while their section is offscreen */
+.fx-paused, .fx-paused * { animation-play-state: paused !important; }
+@media (prefers-reduced-motion: reduce) {
+  .proj-bob, .proj-dash, .proj-flow, .proj-ring, .proj-dot, .proj-pan, .proj-pop,
+  .proj-float, .proj-spin-slow, .proj-wave, .proj-shimmer, .proj-bar, .proj-sway { animation: none; }
+}
+
 @media (pointer: fine) {
   .has-cursor,
   .has-cursor a,
@@ -119,22 +154,22 @@
     animation: none;
   }
 }
-/* Hero stage geometry. --ph: portrait height, --pw: its width (cut-out is 1.2:1).
+/* Hero stage geometry. --ph: figure height, --pw: its width (cut-out is 1.549:1).
    The yellow panel is a full-screen layer clipped to a card behind the portrait; on scroll
    --p goes 0 -> 1 and the clip opens until the panel fills the screen. */
 .hero-stage {
-  --ph: min(44svh, 83vw);
-  --pw: calc(var(--ph) * 1.2);
+  --ph: min(42svh, 78vw);
+  --pw: calc(var(--ph) * 1.549);
   --photo-left: calc((100vw - var(--pw)) / 2);
-  --pl: calc(var(--photo-left) + var(--pw) * 0.08);
+  --pl: var(--photo-left);
   --pr: calc(var(--photo-left) + var(--pw) * 0.08);
   --pt: calc(100svh - var(--ph) * 0.8);
 }
 @media (min-width: 1024px) {
   .hero-stage {
-    --ph: min(68svh, 720px);
+    --ph: min(52svh, 560px);
     --photo-left: calc(95vw - var(--pw));
-    --pl: calc(var(--photo-left) + var(--pw) * 0.1);
+    --pl: var(--photo-left);
     --pr: 3vw;
     --pt: calc(100svh - var(--ph) * 0.82);
   }
@@ -430,10 +465,15 @@ body {
     margin-block: -0.12em;
   }
   /* Display sizes: each fits its longest word (measured in Anton em-widths) inside the gutters. */
-  /* Poster headline: GOHIGHLEVEL (4.66em) spans the full width, capped so both lines fit the
-     viewport height with room for the list and buttons below */
+  /* Split hero headline: sized to the copy column so AI AUTOMATION always fits on
+     one line with nothing over it, phones included */
   .fs-hero {
-    font-size: max(2.5rem, min(calc((100vw - 2rem) / 4.75), calc((100svh - 20rem) / 1.95)));
+    font-size: clamp(2.4rem, 13.5vw, 5.25rem);
+  }
+  @media (min-width: 1024px) {
+    .fs-hero {
+      font-size: clamp(4.25rem, 6.2vw, 6.75rem);
+    }
   }
   /* The one accent style for headings on cream: black text on a bright yellow marker block.
      The band is drawn only over Anton's cap height (caps sit 0.32em-1.18em down the 1.51em content
